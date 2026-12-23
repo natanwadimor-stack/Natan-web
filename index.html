@@ -21,6 +21,16 @@ body{background:#111;color:#fff;font-family:Arial,sans-serif;-webkit-touch-callo
 select{appearance:none;-webkit-appearance:none}
 .badge-trend{position:absolute;top:8px;left:8px;background:#e50914;color:#fff;font-size:10px;font-weight:900;padding:3px 8px;border-radius:20px;z-index:10}
 video,iframe{-webkit-touch-callout:none}
+/* ===== FIX FULLSCREEN BRO! ===== */
+#player:fullscreen{margin-top:0 !important;height:100% !important;width:100% !important;background:#000}
+#player:-webkit-full-screen{margin-top:0 !important;height:100% !important;width:100% !important;background:#000}
+#player:-moz-full-screen{margin-top:0 !important;height:100% !important;width:100% !important;background:#000}
+#playerWrap:fullscreen{height:100% !important;background:#000}
+#playerWrap:-webkit-full-screen{height:100% !important;background:#000}
+#playerWrap:fullscreen #player{margin-top:0 !important;height:100% !important}
+#playerWrap:-webkit-full-screen #player{margin-top:0 !important;height:100% !important}
+#playerWrap:fullscreen #shield{display:none}
+#playerWrap:-webkit-full-screen #shield{display:none}
 </style>
 </head>
 <body oncontextmenu="return false">
@@ -279,11 +289,13 @@ function copyLinkDirect(id){
   navigator.clipboard.writeText(url).then(()=>alert('🔗 Link disalin bro!\n'+url));
 }
 function copyLink(){ if(currentId) copyLinkDirect(currentId); }
+// ===== FIX FULLSCREEN BRO! IFRAME LANGSUNG! =====
 function goFS(){
-  let el=document.getElementById('playerWrap');
-  if(el.requestFullscreen) el.requestFullscreen();
-  else if(el.webkitRequestFullscreen) el.webkitRequestFullscreen();
-  else if(el.mozRequestFullScreen) el.mozRequestFullScreen();
+  let f=document.getElementById('player');
+  if(f.requestFullscreen) f.requestFullscreen();
+  else if(f.webkitRequestFullscreen) f.webkitRequestFullscreen();
+  else if(f.mozRequestFullScreen) f.mozRequestFullScreen();
+  else if(f.msRequestFullscreen) f.msRequestFullscreen();
 }
 
 renderVideos();
@@ -298,7 +310,6 @@ document.addEventListener('keydown',e=>{
   if(e.key=='Escape')closeModal();
 });
 
-// BLOKIR TEKEN LAMA BRO!
 let shield=document.getElementById('shield');
 shield.addEventListener('contextmenu',e=>e.preventDefault());
 document.getElementById('playerWrap').addEventListener('contextmenu',e=>e.preventDefault());
