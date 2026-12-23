@@ -5,11 +5,14 @@
 <style>
 body { background:#111; color:white; font-family:sans-serif; text-align:center; padding:30px; }
 h1 { color:#00ffcc; }
-.box { background:#222; padding:20px; border-radius:15px; margin:15px 0; position:relative; }
+.box { background:#222; padding:20px; border-radius:15px; margin:15px 0; }
 a { background:#229ED9; color:white; padding:15px 25px; border-radius:30px; text-decoration:none; display:inline-block; margin-top:10px; font-weight:bold; font-size:18px; }
 .vip { background:#FFD700; color:black; }
-video { border-radius:15px; width:100%; }
 .view { color:#00ffcc; font-weight:bold; margin-top:10px; }
+iframe { width:100%; height:450px; border:none; border-radius:15px; }
+.btn-nonton { background:#00ffcc; color:black; padding:12px 25px; border:none; border-radius:30px; font-weight:bold; font-size:16px; cursor:pointer; margin-top:10px; }
+.page-btn { background:#333; color:white; border:none; padding:12px 18px; border-radius:10px; font-weight:bold; font-size:18px; cursor:pointer; margin:3px; }
+.page-btn.active { background:#00ffcc; color:black; }
 </style>
 </head>
 <body>
@@ -27,12 +30,9 @@ video { border-radius:15px; width:100%; }
 <h1>UC DRIVE 🔥</h1>
 <p>FULL ASUPAN CEK TELEGRAM</p>
 
-<div class="box">
-  <video controls onplay="tambahViewGlobal('video1')">
-    <source src="videos/video1.mp4" type="video/mp4">
-  </video>
-  <p class="view">👁️ Total Ditonton: <span id="count-video1">0</span>x</p>
-</div>
+<div id="videoContainer"></div>
+
+<div id="pagination" style="margin:20px 0;"></div>
 
 <div class="box">
 <a href="https://t.me/ucdrive_bot">FULL ASUPAN CEK TELEGRAM</a>
@@ -59,8 +59,36 @@ if (localStorage.getItem('ageVerified') === 'true') {
   document.getElementById('ageGate').style.display = 'none';
 }
 
+const daftarVideo = [
+  'Hf0yppWn1',
+  'HbhIPj8T1',
+  'iuwE5vy51',
+  '6CoMKvAH1',
+  'MgYfHc5f1',
+  'yOIksd3f1',
+  'ySZ0suqs1',
+  'spqVql7I1',
+  'Ojs6fhPW1',
+  'lWoQo8By1',
+  'Uu4k8eSf1',
+  'Wt5owTuN1',
+  'xK5TeY0a1',
+  'ta1fJFRr1',
+  'gqYxz1la1',
+  'ReI9pXMH1',
+  'Sqbg8u2b1',
+  'Bi4sZDeB1',
+  'WEuh5xat1',
+  'wilsiLSI1',
+  '3Q74n4hE1',
+  'NMVc8iMk1',
+  'SC6uOI4o1'
+];
+
 const NAMESPACE = 'ucdrive-natan';
 let sudahDihitung = {};
+const perHalaman = 3;
+let halamanSekarang = 1;
 
 function tambahViewGlobal(videoId) {
   if (sudahDihitung[videoId]) return;
@@ -69,7 +97,8 @@ function tambahViewGlobal(videoId) {
     .then(res => res.json())
     .then(data => {
       let angka = data.value || data.count || data;
-      document.getElementById('count-' + videoId).innerText = angka;
+      let el = document.getElementById('count-' + videoId);
+      if (el) el.innerText = angka;
     })
     .catch(() => {});
 }
@@ -79,15 +108,50 @@ function ambilViewGlobal(videoId) {
     .then(res => res.json())
     .then(data => {
       let angka = data.value || data.count || data || 0;
-      document.getElementById('count-' + videoId).innerText = angka;
+      let el = document.getElementById('count-' + videoId);
+      if (el) el.innerText = angka;
     })
     .catch(() => {
-      document.getElementById('count-' + videoId).innerText = '0';
+      let el = document.getElementById('count-' + videoId);
+      if (el) el.innerText = '0';
     });
 }
 
+function tampilkanVideo() {
+  let container = document.getElementById('videoContainer');
+  container.innerHTML = '';
+  let mulai = (halamanSekarang - 1) * perHalaman;
+  let selesai = mulai + perHalaman;
+  let videoHalamanIni = daftarVideo.slice(mulai, selesai);
+
+  videoHalamanIni.forEach(function(id) {
+    container.innerHTML += `
+      <div class="box">
+        <iframe src="https://slicedrive.com/upload?v=${id}" allowfullscreen></iframe>
+        <button class="btn-nonton" onclick="tambahViewGlobal('${id}')">👁️ UDAH NONTON? KLIK DISINI</button>
+        <p class="view">👁️ Total Ditonton: <span id="count-${id}">0</span>x</p>
+      </div>
+    `;
+  });
+
+  let totalHalaman = Math.ceil(daftarVideo.length / perHalaman);
+  let pagination = document.getElementById('pagination');
+  pagination.innerHTML = '';
+  for (let i = 1; i <= totalHalaman; i++) {
+    pagination.innerHTML += `<button class="page-btn ${i === halamanSekarang ? 'active' : ''}" onclick="pindahHalaman(${i})">${i}</button>`;
+  }
+
+  videoHalamanIni.forEach(function(id) { ambilViewGlobal(id); });
+}
+
+function pindahHalaman(n) {
+  halamanSekarang = n;
+  tampilkanVideo();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 window.onload = function() {
-  ambilViewGlobal('video1');
+  tampilkanVideo();
 }
 
 document.addEventListener('contextmenu', e => e.preventDefault());
