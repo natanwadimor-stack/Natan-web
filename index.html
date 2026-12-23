@@ -132,19 +132,32 @@ function updateTotal(){
   document.getElementById('totalViews').textContent = total.toLocaleString('id-ID');
 }
 async function loadRealViews(){
+  let saved = JSON.parse(localStorage.getItem('myviews')||'{}');
+  videos.forEach(v=>{
+    if(saved[v.id]) v.views = saved[v.id];
+  });
+  updateTotal();
+  render();
   for(let v of videos){
     try{
       const r = await fetch(`https://api.countapi.xyz/get/natanweb-excellent/${v.id}`);
       const d = await r.json();
-      if(d && d.value !== undefined) v.views = d.value;
+      if(d && d.value !== undefined && d.value > v.views){
+        v.views = d.value;
+        saved[v.id] = d.value;
+      }
     }catch(e){}
   }
+  localStorage.setItem('myviews', JSON.stringify(saved));
   updateTotal();
   render();
 }
 async function addView(id){
   if(sessionStorage.getItem('viewed_'+id)) return;
   sessionStorage.setItem('viewed_'+id,'1');
+  let saved = JSON.parse(localStorage.getItem('myviews')||'{}');
+  saved[id] = (saved[id]||0) + 1;
+  localStorage.setItem('myviews', JSON.stringify(saved));
   try{ await fetch(`https://api.countapi.xyz/hit/natanweb-excellent/${id}`); }catch(e){}
 }
 function toggleTheme(){
