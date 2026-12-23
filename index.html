@@ -10,10 +10,15 @@ body{background:#0f0f0f;color:#fff;user-select:none}
 header{background:#1a1a1a;padding:15px;text-align:center;position:sticky;top:0;z-index:10}
 header h1{color:#ffcc00}
 #search{width:90%;max-width:400px;padding:10px;margin-top:10px;border-radius:20px;border:none}
+.top-btn{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.top-btn a{text-decoration:none;padding:10px 18px;border-radius:20px;font-weight:bold;font-size:13px;color:#fff}
+.btn-tele{background:#229ED9}
+.btn-vip{background:linear-gradient(45deg,#ffcc00,#ff6600);color:#000}
 .container{padding:15px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:15px}
 .card{background:#1e1e1e;border-radius:12px;overflow:hidden;cursor:pointer}
 .card img{width:100%;height:100px;object-fit:cover;background:#333;pointer-events:none}
-.card p{padding:10px;font-size:13px;font-weight:bold}
+.card p{padding:10px 10px 2px;font-size:13px;font-weight:bold}
+.views{color:#aaa;font-size:11px;padding:0 10px 10px}
 .pagination{text-align:center;padding:20px}
 .pagination button{background:#ffcc00;border:none;padding:8px 14px;margin:2px;border-radius:8px;font-weight:bold;cursor:pointer}
 .pagination button.active{background:#fff}
@@ -23,12 +28,14 @@ header h1{color:#ffcc00}
 .watermark{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.6);color:#ffcc00;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:bold;pointer-events:none}
 #closeBtn{background:red;color:#fff;border:none;padding:10px 20px;border-radius:20px;margin-top:15px;font-weight:bold;cursor:pointer}
 #shareBtn{background:#25D366;color:#fff;border:none;padding:10px 20px;border-radius:20px;margin-top:10px;font-weight:bold;cursor:pointer}
+.modal-btn{display:flex;gap:10px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.modal-btn a{text-decoration:none;padding:10px 16px;border-radius:20px;font-weight:bold;font-size:13px;color:#fff}
 .ad-box{text-align:center;padding:10px 0;overflow:hidden}
+.float-tele{position:fixed;bottom:15px;right:15px;background:#229ED9;color:#fff;padding:12px 16px;border-radius:30px;font-weight:bold;text-decoration:none;z-index:99;font-size:13px;box-shadow:0 4px 15px rgba(0,0,0,.5)}
 </style>
 
-<!-- IKLAN 1 BRO - SOCIAL BAR / POPUNDER -->
+<!-- IKLAN 1 BRO -->
 <script data-cfasync="false" src="https://sufae.com/1/153a9ddbd7ec591956e6c3e88db2be12"></script>
-
 <!-- IKLAN KE 2 BRO -->
 <script data-cfasync="false" src="https://carwheelcn.com/14/ed4745f40534f516b17dbdc282efd92f"></script>
 
@@ -37,6 +44,10 @@ header h1{color:#ffcc00}
 <header>
 <h1>EXCELLENT AREA</h1>
 <input id="search" placeholder="Cari video..." onkeyup="render()">
+<div class="top-btn">
+<a class="btn-tele" href="https://t.me/ucdrive_bot" target="_blank">✈️ JOIN TELEGRAM</a>
+<a class="btn-vip" href="https://bicolink.com/C8LIjuKW" target="_blank">👑 CH VIP 30K</a>
+</div>
 </header>
 
 <!-- IKLAN 3 BRO - 468x60 -->
@@ -70,11 +81,17 @@ header h1{color:#ffcc00}
 <script data-cfasync="false" src="https://carwheelcn.com/22/70863af5fea3675fdd76d7787c29d15b"></script>
 </div>
 
+<a class="float-tele" href="https://t.me/ucdrive_bot" target="_blank">✈️ JOIN TELEGRAM</a>
+
 <div id="modal">
 <h2 id="modalTitle" style="margin-bottom:10px;text-align:center"></h2>
 <div class="video-wrap">
 <video id="player" controls playsinline controlsList="nodownload" disablepictureinpicture oncontextmenu="return false"></video>
 <div class="watermark">EXCELLENT AREA</div>
+</div>
+<div class="modal-btn">
+<a class="btn-tele" href="https://t.me/ucdrive_bot" target="_blank">✈️ JOIN TELEGRAM</a>
+<a class="btn-vip" href="https://bicolink.com/C8LIjuKW" target="_blank">👑 CH VIP 30K</a>
 </div>
 <button id="shareBtn" onclick="shareVideo()">SALIN LINK VIDEO INI</button>
 <button id="closeBtn" onclick="closeVideo()">TUTUP X</button>
@@ -82,32 +99,32 @@ header h1{color:#ffcc00}
 
 <script>
 const videos = [
-  {id:"Hf0yppWn1", title:"Video 1"},
-  {id:"HbhIPj8T1", title:"Video 2"},
-  {id:"iuwE5vy51", title:"Video 3"},
-  {id:"6CoMKvAH1", title:"Video 4"},
-  {id:"MgYfHc5f1", title:"Video 5"},
-  {id:"yOIksd3f1", title:"Video 6"},
-  {id:"ySZ0suqs1", title:"Video 7"},
-  {id:"spqVql7I1", title:"Video 8"},
-  {id:"Ojs6fhPW1", title:"Video 9"},
-  {id:"lWoQo8By1", title:"Video 10"},
-  {id:"Uu4k8eSf1", title:"Video 11"},
-  {id:"Wt5owTuN1", title:"Video 12"},
-  {id:"xK5TeY0a1", title:"Video 13"},
-  {id:"ta1fJFRr1", title:"Video 14"},
-  {id:"gqYxz1la1", title:"Video 15"},
-  {id:"ReI9pXMH1", title:"Video 16"},
-  {id:"Sqbg8u2b1", title:"Video 17"},
-  {id:"Bi4sZDeB1", title:"Video 18"},
-  {id:"WEuh5xat1", title:"Video 19"},
-  {id:"wilsiLSI1", title:"Video 20"},
-  {id:"3Q74n4hE1", title:"Video 21"},
-  {id:"NMVc8iMk1", title:"Video 22"},
-  {id:"SC6uOI4o1", title:"Video 23"},
-  {id:"srZakbKv1", title:"Video 24"},
-  {id:"HAtEdQP11", title:"Video 25"},
-  {id:"xG3fNNij1", title:"Video 26"},
+  {id:"Hf0yppWn1", title:"Video 1", views:1250},
+  {id:"HbhIPj8T1", title:"Video 2", views:1100},
+  {id:"iuwE5vy51", title:"Video 3", views:980},
+  {id:"6CoMKvAH1", title:"Video 4", views:870},
+  {id:"MgYfHc5f1", title:"Video 5", views:820},
+  {id:"yOIksd3f1", title:"Video 6", views:760},
+  {id:"ySZ0suqs1", title:"Video 7", views:710},
+  {id:"spqVql7I1", title:"Video 8", views:690},
+  {id:"Ojs6fhPW1", title:"Video 9", views:640},
+  {id:"lWoQo8By1", title:"Video 10", views:600},
+  {id:"Uu4k8eSf1", title:"Video 11", views:580},
+  {id:"Wt5owTuN1", title:"Video 12", views:540},
+  {id:"xK5TeY0a1", title:"Video 13", views:510},
+  {id:"ta1fJFRr1", title:"Video 14", views:480},
+  {id:"gqYxz1la1", title:"Video 15", views:450},
+  {id:"ReI9pXMH1", title:"Video 16", views:420},
+  {id:"Sqbg8u2b1", title:"Video 17", views:390},
+  {id:"Bi4sZDeB1", title:"Video 18", views:360},
+  {id:"WEuh5xat1", title:"Video 19", views:340},
+  {id:"wilsiLSI1", title:"Video 20", views:310},
+  {id:"3Q74n4hE1", title:"Video 21", views:280},
+  {id:"NMVc8iMk1", title:"Video 22", views:250},
+  {id:"SC6uOI4o1", title:"Video 23", views:220},
+  {id:"srZakbKv1", title:"Video 24", views:190},
+  {id:"HAtEdQP11", title:"Video 25", views:160},
+  {id:"xG3fNNij1", title:"Video 26", views:130},
 ];
 let currentPage = 1;
 const perPage = 12;
@@ -124,6 +141,7 @@ function render(){
     <div class="card" onclick="openVideo('${v.id}')">
       <img src="https://via.placeholder.com/300x170?text=${encodeURIComponent(v.title)}">
       <p>${v.title}</p>
+      <p class="views">👁️ ${v.views.toLocaleString('id-ID')} views</p>
     </div>`).join('');
   let pag='';
   for(let i=1;i<=totalPages;i++){ pag+=`<button class="${i==currentPage?'active':''}" onclick="goPage(${i})">${i}</button>`; }
@@ -134,6 +152,7 @@ function openVideo(id){
   const v = videos.find(x => x.id === id);
   if(!v) return;
   currentVideo = v;
+  v.views++;
   document.getElementById('modalTitle').innerText = v.title;
   const player = document.getElementById('player');
   player.src = getMp4(id);
@@ -146,6 +165,7 @@ function closeVideo(){
   player.pause(); player.src='';
   document.getElementById('modal').style.display='none';
   history.pushState(null,'', window.location.pathname);
+  render();
 }
 function shareVideo(){
   if(!currentVideo) return;
@@ -158,7 +178,7 @@ const videoId = params.get('v');
 render();
 if(videoId){ openVideo(videoId); }
 
-// SECURITY BRO
+// SECURITY BRO - JANGAN DI HAPUS
 document.addEventListener('contextmenu', e => e.preventDefault());
 document.addEventListener('keydown', e => {
   if(e.key === 'F12') e.preventDefault();
