@@ -62,5 +62,19 @@ iframe { border-radius:15px; width:100%; height:250px; }
 <a href="https://t.me/ucdrive_bot" style="background:#FF4500; color:white; padding:15px 25px; border-radius:30px; text-decoration:none; display:inline-block; font-weight:bold; font-size:18px; margin-top:5px;">JOIN BOT TELEGRAM</a>
 </div>
 
+<script>
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'F12' || 
+      (e.ctrlKey && e.shiftKey && e.key === 'I') ||
+      (e.ctrlKey && e.shiftKey && e.key === 'J') ||
+      (e.ctrlKey && e.key === 'u') ||
+      (e.ctrlKey && e.key === 's')) {
+    e.preventDefault();
+    alert('Gak bisa bro, ini web gua bro!');
+  }
+});
+</script>
+
 </body>
 </html>
