@@ -139,20 +139,20 @@ async function loadRealViews(){
   render();
   await Promise.all(videos.map(async v=>{
     try{
-      const r = await fetch(`https://api.countapi.xyz/get/natanweb-excellent/${v.id}`);
+      const r = await fetch(`https://api.counterapi.dev/v1/natanweb-excellent/${v.id}/`);
       const d = await r.json();
-      if(d && d.value !== undefined && d.value > v.views){
-        v.views = d.value;
-        saved[v.id] = d.value;
+      if(d && d.count !== undefined && d.count > v.views){
+        v.views = d.count;
+        saved[v.id] = d.count;
       }
     }catch(e){}
   }));
   localStorage.setItem('myviews', JSON.stringify(saved));
   try{
-    const r = await fetch(`https://api.countapi.xyz/get/natanweb-excellent/total-all`);
+    const r = await fetch(`https://api.counterapi.dev/v1/natanweb-excellent/total-all/`);
     const d = await r.json();
-    if(d && d.value !== undefined && d.value > totalAll){
-      totalAll = d.value;
+    if(d && d.count !== undefined && d.count > totalAll){
+      totalAll = d.count;
       localStorage.setItem('total-all', totalAll);
     }
   }catch(e){}
@@ -168,12 +168,12 @@ async function addView(id){
   totalAll++;
   localStorage.setItem('total-all', totalAll);
   updateTotal();
-  try{ await fetch(`https://api.countapi.xyz/hit/natanweb-excellent/${id}`); }catch(e){}
+  try{ await fetch(`https://api.counterapi.dev/v1/natanweb-excellent/${id}/up`); }catch(e){}
   try{
-    const r = await fetch(`https://api.countapi.xyz/hit/natanweb-excellent/total-all`);
+    const r = await fetch(`https://api.counterapi.dev/v1/natanweb-excellent/total-all/up`);
     const d = await r.json();
-    if(d && d.value !== undefined && d.value > totalAll){
-      totalAll = d.value;
+    if(d && d.count !== undefined && d.count > totalAll){
+      totalAll = d.count;
       localStorage.setItem('total-all', totalAll);
       updateTotal();
     }
@@ -254,9 +254,9 @@ function shareVideo(){
 }
 async function loadLikes(id){
   try{
-    const r = await fetch(`https://api.countapi.xyz/get/natanweb-excellent/like-${id}`);
+    const r = await fetch(`https://api.counterapi.dev/v1/natanweb-excellent/like-${id}/`);
     const d = await r.json();
-    document.getElementById('likeCount').textContent = d.value||0;
+    document.getElementById('likeCount').textContent = d.count||0;
   }catch(e){ document.getElementById('likeCount').textContent = localStorage.getItem('like_'+id)||0; }
 }
 async function likeVideo(){
@@ -265,7 +265,7 @@ async function likeVideo(){
   localStorage.setItem('liked_'+currentVideo.id,'1');
   let c = parseInt(document.getElementById('likeCount').textContent||'0')+1;
   document.getElementById('likeCount').textContent = c;
-  try{ await fetch(`https://api.countapi.xyz/hit/natanweb-excellent/like-${currentVideo.id}`); }catch(e){}
+  try{ await fetch(`https://api.counterapi.dev/v1/natanweb-excellent/like-${currentVideo.id}/up`); }catch(e){}
 }
 const params = new URLSearchParams(window.location.search);
 const videoId = params.get('v');
