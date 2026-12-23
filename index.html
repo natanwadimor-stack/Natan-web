@@ -10,16 +10,17 @@
 <script data-cfasync="false" src="https://sufae.com/1/153a9ddbd7ec591956e6c3e88db2be12"></script>
 <script data-cfasync="false" src="https://sufae.com/1/153a9ddbd7ec591956e6c3e88db2be12"></script>
 <style>
-body{background:#111;color:#fff;font-family:Arial,sans-serif}
+body{background:#111;color:#fff;font-family:Arial,sans-serif;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 .light{background:#f5f5f5;color:#111}
 .light .card{background:#e8e8e8;color:#111}
-.card{background:#222;border-radius:12px;overflow:hidden;cursor:pointer;position:relative}
+.card{background:#222;border-radius:12px;overflow:hidden;cursor:pointer;position:relative;-webkit-touch-callout:none;user-select:none}
 .thumb{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
 .thumb-trend{width:100%;height:52px;object-fit:cover;display:block}
 .vignette{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 160px rgba(0,0,0,.7);z-index:5}
 .ad-box{display:flex;justify-content:center;margin:12px 0;overflow:hidden}
 select{appearance:none;-webkit-appearance:none}
 .badge-trend{position:absolute;top:8px;left:8px;background:#e50914;color:#fff;font-size:10px;font-weight:900;padding:3px 8px;border-radius:20px;z-index:10}
+video,iframe{-webkit-touch-callout:none}
 </style>
 </head>
 <body oncontextmenu="return false">
@@ -30,12 +31,10 @@ select{appearance:none;-webkit-appearance:none}
   <p id="totalViews" class="text-center text-sm opacity-80 mt-1">👁️ Total Views: ...</p>
   <p class="text-center text-[11px] opacity-50">🌍 Views GLOBAL - Nyatu buat semua penonton bro!</p>
 
-  <!-- IKLAN 1 ATAS BRO! -->
   <div class="ad-box">
 <script>atOptions={'key':'70863af5fea3675fdd76d7787c29d15b','format':'iframe','height':50,'width':320,'params':{}};</script>
 <script data-cfasync="false" src="https://carwheelcn.com/22/70863af5fea3675fdd76d7787c29d15b"></script>
   </div>
-  <!-- IKLAN 2 ATAS LAGI BRO! -->
   <div class="ad-box">
 <script>atOptions={'key':'8db708cfeb21a7ad06b335a3612d1135','format':'iframe','height':60,'width':468,'params':{}};</script>
 <script data-cfasync="false" src="https://carwheelcn.com/22/8db708cfeb21a7ad06b335a3612d1135"></script>
@@ -66,7 +65,6 @@ select{appearance:none;-webkit-appearance:none}
     <button onclick="showHistory()" class="bg-[#2b2b2b] text-white font-bold px-4 py-2.5 rounded-full text-sm">📜</button>
   </div>
 
-  <!-- IKLAN DI BAWAH TOMBOL BRO! -->
   <div class="ad-box">
 <script>atOptions={'key':'70863af5fea3675fdd76d7787c29d15b','format':'iframe','height':50,'width':320,'params':{}};</script>
 <script data-cfasync="false" src="https://carwheelcn.com/22/70863af5fea3675fdd76d7787c29d15b"></script>
@@ -74,7 +72,6 @@ select{appearance:none;-webkit-appearance:none}
 
   <div id="trending" class="flex gap-3 overflow-x-auto mt-2 pb-1"></div>
 
-  <!-- IKLAN TENGAH BRO! -->
   <div class="ad-box">
 <script>atOptions={'key':'70863af5fea3675fdd76d7787c29d15b','format':'iframe','height':50,'width':320,'params':{}};</script>
 <script data-cfasync="false" src="https://carwheelcn.com/22/70863af5fea3675fdd76d7787c29d15b"></script>
@@ -88,7 +85,6 @@ select{appearance:none;-webkit-appearance:none}
 
   <div id="pagination" class="flex justify-center gap-2 mt-6"></div>
 
-  <!-- IKLAN BAWAH BANJIR BRO! -->
   <div class="ad-box">
 <script>atOptions={'key':'70863af5fea3675fdd76d7787c29d15b','format':'iframe','height':50,'width':320,'params':{}};</script>
 <script data-cfasync="false" src="https://carwheelcn.com/22/70863af5fea3675fdd76d7787c29d15b"></script>
@@ -125,13 +121,16 @@ select{appearance:none;-webkit-appearance:none}
       <b id="modalTitle" class="truncate text-sm"></b>
       <button onclick="closeModal()" class="bg-red-600 w-8 h-8 rounded-full shrink-0 font-black">✖</button>
     </div>
-    <div id="playerWrap" class="relative w-full bg-black overflow-hidden" style="height:340px;">
-      <iframe id="player" style="width:100%;height:420px;margin-top:-68px;border:0;display:block;" allow="autoplay; encrypted-media"></iframe>
-      <div id="wm" style="position:absolute;top:10px;left:10px;z-index:20;pointer-events:none;background:rgba(0,0,0,.55);color:#fff;font-weight:900;font-size:12px;padding:5px 10px;border-radius:20px;border:1px solid rgba(255,255,255,.4);">EXCELLENT AREA ✅</div>
-      <div style="position:absolute;bottom:10px;right:10px;z-index:20;pointer-events:none;color:rgba(255,255,255,.8);font-weight:900;font-size:11px;text-shadow:0 1px 4px #000;">EXCELLENT AREA</div>
+
+    <div id="playerWrap" class="relative w-full bg-black overflow-hidden" style="height:340px;-webkit-touch-callout:none;user-select:none;">
+      <iframe id="player" style="width:100%;height:420px;margin-top:-68px;border:0;display:block;" allowfullscreen="true" webkitallowfullscreen="true" mozallowfullscreen="true" allow="autoplay; encrypted-media; fullscreen"></iframe>
+      <div id="shield" style="position:absolute;inset:0;z-index:30;background:transparent;-webkit-touch-callout:none;"></div>
+      <div id="wm" style="position:absolute;top:10px;left:10px;z-index:40;pointer-events:none;background:rgba(0,0,0,.55);color:#fff;font-weight:900;font-size:12px;padding:5px 10px;border-radius:20px;border:1px solid rgba(255,255,255,.4);">EXCELLENT AREA ✅</div>
+      <button onclick="goFS()" style="position:absolute;top:10px;right:10px;z-index:40;background:rgba(0,0,0,.65);color:#fff;font-weight:900;padding:6px 12px;border-radius:20px;border:1px solid rgba(255,255,255,.4);font-size:13px;">⛶ FULLSCREEN</button>
+      <div style="position:absolute;bottom:10px;right:10px;z-index:40;pointer-events:none;color:rgba(255,255,255,.8);font-weight:900;font-size:11px;text-shadow:0 1px 4px #000;">EXCELLENT AREA</div>
       <div style="position:absolute;top:0;left:0;right:0;height:6px;background:#000;z-index:15;pointer-events:none;"></div>
     </div>
-    <!-- IKLAN MODAL 1 BRO! -->
+
     <div class="ad-box" style="margin:8px auto">
 <script>atOptions={'key':'70863af5fea3675fdd76d7787c29d15b','format':'iframe','height':50,'width':320,'params':{}};</script>
 <script data-cfasync="false" src="https://carwheelcn.com/22/70863af5fea3675fdd76d7787c29d15b"></script>
@@ -141,7 +140,6 @@ select{appearance:none;-webkit-appearance:none}
       <a href="https://t.me/ucdrive_bot" target="_blank" class="flex-1 bg-[#29A9E0] text-center py-2 rounded-full font-black text-sm">✈️ JOIN TELEGRAM</a>
       <button onclick="copyLink()" class="flex-1 bg-white text-black text-center py-2 rounded-full font-black text-sm">🔗 SALIN LINK</button>
     </div>
-    <!-- IKLAN MODAL 2 BRO! -->
     <div class="ad-box" style="margin:8px auto">
 <script>atOptions={'key':'8db708cfeb21a7ad06b335a3612d1135','format':'iframe','height':60,'width':468,'params':{}};</script>
 <script data-cfasync="false" src="https://carwheelcn.com/22/8db708cfeb21a7ad06b335a3612d1135"></script>
@@ -241,7 +239,6 @@ function renderVideos(){
         </div>
       </div>
     </div>`;
-    // IKLAN SELIP TIAP 2 VIDEO BRO! BIAR CUAN NGALIR!
     if((idx+1)%2===0 && idx!==page.length-1) html+=adHTML();
   });
   document.getElementById('grid').innerHTML=html||'<p class="col-span-2 text-center opacity-60 py-10">Video gak ketemu bro!</p>';
@@ -282,6 +279,12 @@ function copyLinkDirect(id){
   navigator.clipboard.writeText(url).then(()=>alert('🔗 Link disalin bro!\n'+url));
 }
 function copyLink(){ if(currentId) copyLinkDirect(currentId); }
+function goFS(){
+  let el=document.getElementById('playerWrap');
+  if(el.requestFullscreen) el.requestFullscreen();
+  else if(el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+  else if(el.mozRequestFullScreen) el.mozRequestFullScreen();
+}
 
 renderVideos();
 loadGlobalViews();
@@ -294,7 +297,17 @@ document.addEventListener('keydown',e=>{
   if(e.key=='F12')e.preventDefault();
   if(e.key=='Escape')closeModal();
 });
-document.addEventListener('fullscreenchange',()=>{ if(document.fullscreenElement) document.exitFullscreen(); });
+
+// BLOKIR TEKEN LAMA BRO!
+let shield=document.getElementById('shield');
+shield.addEventListener('contextmenu',e=>e.preventDefault());
+document.getElementById('playerWrap').addEventListener('contextmenu',e=>e.preventDefault());
+let pressTimer;
+shield.addEventListener('touchstart',e=>{ pressTimer=setTimeout(()=>{e.preventDefault();},400); },{passive:false});
+shield.addEventListener('touchend',()=>clearTimeout(pressTimer));
+shield.addEventListener('touchmove',()=>clearTimeout(pressTimer));
+shield.addEventListener('mousedown',e=>e.preventDefault());
+
 setInterval(()=>{let wm=document.getElementById('wm');if(!wm)return;let w=document.getElementById('playerWrap');wm.style.left=Math.random()*(w.clientWidth-170)+'px';wm.style.top=Math.random()*(w.clientHeight-40)+'px';},4000);
 </script>
 </body>
