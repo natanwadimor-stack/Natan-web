@@ -7,18 +7,28 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:#0f0f0f;color:#fff;user-select:none}
+body.light{background:#fff;color:#111}
+body.light .card{background:#f1f1f1}
+body.light header{background:#fff}
 header{background:#1a1a1a;padding:15px;text-align:center;position:sticky;top:0;z-index:10}
 header h1{color:#ffcc00}
 #search{width:90%;max-width:400px;padding:10px;margin-top:10px;border-radius:20px;border:none}
+#sort{padding:8px;border-radius:20px;margin-top:10px;border:none;font-weight:bold}
 .top-btn{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
 .top-btn a{text-decoration:none;padding:10px 18px;border-radius:20px;font-weight:bold;font-size:13px;color:#fff}
 .btn-tele{background:#229ED9}
 .btn-vip{background:linear-gradient(45deg,#ffcc00,#ff6600);color:#000}
+.btn-theme{background:#333;color:#fff;border:none;padding:10px 18px;border-radius:20px;font-weight:bold;cursor:pointer}
+#historyBox{display:none;padding:10px 15px}
+#historyBox h3{color:#ffcc00;font-size:14px;margin-bottom:8px}
+.history-row{display:flex;gap:10px;overflow-x:auto}
+.history-row .card{min-width:120px}
 .container{padding:15px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:15px}
-.card{background:#1e1e1e;border-radius:12px;overflow:hidden;cursor:pointer}
+.card{background:#1e1e1e;border-radius:12px;overflow:hidden;cursor:pointer;position:relative}
 .card img{width:100%;height:160px;object-fit:cover;background:#333;pointer-events:none}
 .card p{padding:10px 10px 2px;font-size:13px;font-weight:bold}
 .views{color:#aaa;font-size:11px;padding:0 10px 10px}
+.badge{position:absolute;top:8px;left:8px;background:red;color:#fff;padding:3px 8px;border-radius:12px;font-size:10px;font-weight:bold;z-index:2}
 .pagination{text-align:center;padding:20px}
 .pagination button{background:#ffcc00;border:none;padding:8px 14px;margin:2px;border-radius:8px;font-weight:bold;cursor:pointer}
 .pagination button.active{background:#fff}
@@ -28,6 +38,7 @@ header h1{color:#ffcc00}
 .watermark{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.6);color:#ffcc00;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:bold;pointer-events:none}
 #closeBtn{background:red;color:#fff;border:none;padding:10px 20px;border-radius:20px;margin-top:15px;font-weight:bold;cursor:pointer}
 #shareBtn{background:#25D366;color:#fff;border:none;padding:10px 20px;border-radius:20px;margin-top:10px;font-weight:bold;cursor:pointer}
+#likeBtn{background:#ff2e63;color:#fff;border:none;padding:10px 20px;border-radius:20px;margin-top:10px;font-weight:bold;cursor:pointer}
 .modal-btn{display:flex;gap:10px;justify-content:center;margin-top:10px;flex-wrap:wrap}
 .modal-btn a{text-decoration:none;padding:10px 16px;border-radius:20px;font-weight:bold;font-size:13px;color:#fff}
 .ad-box{text-align:center;padding:10px 0;overflow:hidden}
@@ -39,24 +50,29 @@ header h1{color:#ffcc00}
 <body oncontextmenu="return false">
 <header>
 <h1>EXCELLENT AREA</h1>
+<div style="color:#aaa;font-size:12px">👁️ Total Views: <span id="totalViews">Loading...</span></div>
 <input id="search" placeholder="Cari video..." onkeyup="render()">
+<select id="sort" onchange="render()">
+<option value="default">Urutan Default</option>
+<option value="views">Paling Banyak Ditonton</option>
+<option value="az">A - Z</option>
+<option value="new">Terbaru</option>
+</select>
 <div class="top-btn">
 <a class="btn-tele" href="https://t.me/ucdrive_bot" target="_blank">✈️ JOIN TELEGRAM</a>
 <a class="btn-vip" href="https://bicolink.com/C8LIjuKW" target="_blank">👑 CH VIP 30K</a>
+<button class="btn-theme" onclick="toggleTheme()">☀️🌙 Mode</button>
 </div>
 </header>
+<div id="historyBox"><h3>🕒 Terakhir Ditonton</h3><div class="history-row" id="historyRow"></div></div>
 <div class="ad-box">
-<script>
-  atOptions = {'key':'8db708cfeb21a7ad06b335a3612d1135','format':'iframe','height':60,'width':468,'params':{}};
-</script>
+<script>atOptions={'key':'8db708cfeb21a7ad06b335a3612d1135','format':'iframe','height':60,'width':468,'params':{}};</script>
 <script data-cfasync="false" src="https://carwheelcn.com/22/8db708cfeb21a7ad06b335a3612d1135"></script>
 </div>
 <div class="container" id="grid"></div>
 <div class="pagination" id="pagination"></div>
 <div class="ad-box">
-<script>
-  atOptions = {'key':'70863af5fea3675fdd76d7787c29d15b','format':'iframe','height':50,'width':320,'params':{}};
-</script>
+<script>atOptions={'key':'70863af5fea3675fdd76d7787c29d15b','format':'iframe','height':50,'width':320,'params':{}};</script>
 <script data-cfasync="false" src="https://carwheelcn.com/22/70863af5fea3675fdd76d7787c29d15b"></script>
 </div>
 <a class="float-tele" href="https://t.me/ucdrive_bot" target="_blank">✈️ JOIN TELEGRAM</a>
@@ -67,15 +83,14 @@ header h1{color:#ffcc00}
 <div class="watermark">EXCELLENT AREA</div>
 </div>
 <div class="ad-box">
-<script>
-  atOptions = {'key':'70863af5fea3675fdd76d7787c29d15b','format':'iframe','height':250,'width':300,'params':{}};
-</script>
+<script>atOptions={'key':'70863af5fea3675fdd76d7787c29d15b','format':'iframe','height':250,'width':300,'params':{}};</script>
 <script data-cfasync="false" src="https://carwheelcn.com/22/70863af5fea3675fdd76d7787c29d15b"></script>
 </div>
 <div class="modal-btn">
 <a class="btn-tele" href="https://t.me/ucdrive_bot" target="_blank">✈️ JOIN TELEGRAM</a>
 <a class="btn-vip" href="https://bicolink.com/C8LIjuKW" target="_blank">👑 CH VIP 30K</a>
 </div>
+<button id="likeBtn" onclick="likeVideo()">❤️ Suka <span id="likeCount">0</span></button>
 <button id="shareBtn" onclick="shareVideo()">SALIN LINK VIDEO INI</button>
 <button id="closeBtn" onclick="closeVideo()">TUTUP X</button>
 </div>
@@ -116,25 +131,58 @@ function getMp4(id){ return `https://cdn.slicedrive.com/${id}.mp4`; }
 async function loadRealViews(){
   for(let v of videos){
     try{
-      const r = await fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/video-${v.id}/`);
+      const r = await fetch(`https://api.countapi.xyz/get/natanweb-excellent/${v.id}`);
       const d = await r.json();
-      if(d && d.count !== undefined) v.views = v.views + d.count;
+      if(d && d.value !== undefined) v.views = v.views + d.value;
     }catch(e){}
   }
+  updateTotal();
   render();
 }
 async function addView(id){
-  try{ await fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/video-${id}/up`); }catch(e){}
+  if(sessionStorage.getItem('viewed_'+id)) return;
+  sessionStorage.setItem('viewed_'+id,'1');
+  try{ await fetch(`https://api.countapi.xyz/hit/natanweb-excellent/${id}`); }catch(e){}
+}
+function updateTotal(){
+  let total = videos.reduce((a,v)=>a+v.views,0);
+  document.getElementById('totalViews').textContent = total.toLocaleString('id-ID');
+}
+function toggleTheme(){
+  document.body.classList.toggle('light');
+  localStorage.setItem('theme', document.body.classList.contains('light')?'light':'dark');
+}
+if(localStorage.getItem('theme')==='light') document.body.classList.add('light');
+function renderHistory(){
+  let hist = JSON.parse(localStorage.getItem('history')||'[]');
+  let box = document.getElementById('historyBox');
+  if(!hist.length){ box.style.display='none'; return; }
+  box.style.display='block';
+  document.getElementById('historyRow').innerHTML = hist.slice(0,8).map(id=>{
+    let v = videos.find(x=>x.id===id); if(!v) return '';
+    return `<div class="card" onclick="openVideo('${v.id}')"><img src="excellent-area.jpg"><p>${v.title}</p></div>`;
+  }).join('');
+}
+function saveHistory(id){
+  let hist = JSON.parse(localStorage.getItem('history')||'[]');
+  hist = [id, ...hist.filter(x=>x!==id)].slice(0,10);
+  localStorage.setItem('history', JSON.stringify(hist));
+  renderHistory();
 }
 function render(){
   const q = document.getElementById('search').value.toLowerCase();
-  const filtered = videos.filter(v => v.title.toLowerCase().includes(q));
+  const sort = document.getElementById('sort').value;
+  let filtered = videos.filter(v => v.title.toLowerCase().includes(q));
+  if(sort==='views') filtered.sort((a,b)=>b.views-a.views);
+  if(sort==='az') filtered.sort((a,b)=>a.title.localeCompare(b.title));
+  if(sort==='new') filtered.reverse();
   const totalPages = Math.ceil(filtered.length / perPage) || 1;
   if(currentPage > totalPages) currentPage = totalPages;
   const start = (currentPage-1)*perPage;
   const pageItems = filtered.slice(start, start+perPage);
   document.getElementById('grid').innerHTML = pageItems.map(v => `
     <div class="card" onclick="openVideo('${v.id}')">
+      ${v.views>1000?'<div class="badge">🔥 TRENDING</div>':''}
       <img src="excellent-area.jpg">
       <p>${v.title}</p>
       <p class="views">👁️ ${v.views.toLocaleString('id-ID')} views</p>
@@ -142,6 +190,7 @@ function render(){
   let pag='';
   for(let i=1;i<=totalPages;i++){ pag+=`<button class="${i==currentPage?'active':''}" onclick="goPage(${i})">${i}</button>`; }
   document.getElementById('pagination').innerHTML = pag;
+  renderHistory();
 }
 function goPage(p){ currentPage=p; render(); window.scrollTo(0,0); }
 function openVideo(id){
@@ -149,12 +198,15 @@ function openVideo(id){
   if(!v) return;
   currentVideo = v;
   v.views++;
+  updateTotal();
   addView(id);
+  saveHistory(id);
   document.getElementById('modalTitle').innerText = v.title;
   const player = document.getElementById('player');
   player.src = getMp4(id);
   document.getElementById('modal').style.display = 'flex';
   history.pushState(null,'', '?v='+id);
+  loadLikes(id);
   player.play().catch(()=>{});
 }
 function closeVideo(){
@@ -169,6 +221,21 @@ function shareVideo(){
   const link = window.location.origin + window.location.pathname + '?v=' + currentVideo.id;
   navigator.clipboard.writeText(link);
   alert('Link ' + currentVideo.title + ' udah di copy bro!');
+}
+async function loadLikes(id){
+  try{
+    const r = await fetch(`https://api.countapi.xyz/get/natanweb-excellent/like-${id}`);
+    const d = await r.json();
+    document.getElementById('likeCount').textContent = d.value||0;
+  }catch(e){ document.getElementById('likeCount').textContent = localStorage.getItem('like_'+id)||0; }
+}
+async function likeVideo(){
+  if(!currentVideo) return;
+  if(localStorage.getItem('liked_'+currentVideo.id)) { alert('Udah lu suka bro!'); return; }
+  localStorage.setItem('liked_'+currentVideo.id,'1');
+  let c = parseInt(document.getElementById('likeCount').textContent||'0')+1;
+  document.getElementById('likeCount').textContent = c;
+  try{ await fetch(`https://api.countapi.xyz/hit/natanweb-excellent/like-${currentVideo.id}`); }catch(e){}
 }
 const params = new URLSearchParams(window.location.search);
 const videoId = params.get('v');
