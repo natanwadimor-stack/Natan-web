@@ -204,9 +204,10 @@ let t=[...videos].sort((a,b)=>b.views-a.views).slice(0,6);
 if(t.every(v=>v.views===0)) t=[videos[0],videos[3],videos[1],videos[2],videos[4],videos[5]];
 document.getElementById('trending').innerHTML=t.map(v=>`<div onclick="playVideo(${v.id})" class="min-w-[140px] shrink-0 cursor-pointer bg-[#222] rounded-xl overflow-hidden relative"><img src="${v.thumb}" class="thumb-trend" onerror="this.style.display='none'"><p class="px-3 py-2 text-sm font-bold truncate">${v.title} ${v.views>0?'🔥':''}</p></div>`).join('');
 }
-function goPage(p){currentPage=p;renderVideos();window.scrollTo({top:0,behavior:'smooth'});}
+function goPage(p){currentPage=p;renderVideos();window.scrollTo({top:0,behavior:'smooth'}); if(!sessionStorage.getItem('popPage')){sessionStorage.setItem('popPage','1'); document.body.click();}}
 function likeVideo(id){let v=videos.find(x=>x.id==id);v.likes++;let l=JSON.parse(localStorage.getItem('likes')||'{}');l[id]=v.likes;localStorage.setItem('likes',JSON.stringify(l));renderVideos();}
 function playVideo(id){
+if(!sessionStorage.getItem('popVideo')){sessionStorage.setItem('popVideo','1'); document.body.click();}
 currentId=id;let v=videos.find(x=>x.id==id);
 historyArr.unshift(v.title); historyArr=[...new Set(historyArr)].slice(0,20); localStorage.setItem('history',JSON.stringify(historyArr));
 document.getElementById('modalTitle').innerText=v.title;
