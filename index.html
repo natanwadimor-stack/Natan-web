@@ -9,8 +9,6 @@ h1 { color:#00ffcc; }
 a { background:#229ED9; color:white; padding:15px 25px; border-radius:30px; text-decoration:none; display:inline-block; margin-top:10px; font-weight:bold; font-size:18px; }
 .vip { background:#FFD700; color:black; }
 video { border-radius:15px; width:100%; }
-.blur video { filter: blur(12px); }
-.lock { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:black; color:white; padding:10px 20px; border-radius:30px; font-weight:bold; z-index:2; }
 .view { color:#00ffcc; font-weight:bold; margin-top:10px; }
 </style>
 </head>
@@ -67,19 +65,21 @@ let sudahDihitung = {};
 function tambahViewGlobal(videoId) {
   if (sudahDihitung[videoId]) return;
   sudahDihitung[videoId] = true;
-  fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/${videoId}/up`)
+  fetch(`https://countapi.mileshilliard.com/api/v1/hit/${NAMESPACE}-${videoId}`)
     .then(res => res.json())
     .then(data => {
-      document.getElementById('count-' + videoId).innerText = data.count;
+      let angka = data.value || data.count || data;
+      document.getElementById('count-' + videoId).innerText = angka;
     })
     .catch(() => {});
 }
 
 function ambilViewGlobal(videoId) {
-  fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/${videoId}/`)
+  fetch(`https://countapi.mileshilliard.com/api/v1/get/${NAMESPACE}-${videoId}`)
     .then(res => res.json())
     .then(data => {
-      document.getElementById('count-' + videoId).innerText = data.count || 0;
+      let angka = data.value || data.count || data || 0;
+      document.getElementById('count-' + videoId).innerText = angka;
     })
     .catch(() => {
       document.getElementById('count-' + videoId).innerText = '0';
