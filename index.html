@@ -50,7 +50,7 @@ header h1{color:#ffcc00}
 <body oncontextmenu="return false">
 <header>
 <h1>EXCELLENT AREA</h1>
-<div style="color:#aaa;font-size:12px">👁️ Total Views: <span id="totalViews">Loading...</span></div>
+<div style="color:#aaa;font-size:12px">👁️ Total Views: <span id="totalViews">0</span></div>
 <input id="search" placeholder="Cari video..." onkeyup="render()">
 <select id="sort" onchange="render()">
 <option value="default">Urutan Default</option>
@@ -95,45 +95,48 @@ header h1{color:#ffcc00}
 <button id="closeBtn" onclick="closeVideo()">TUTUP X</button>
 </div>
 <script>
-const NAMESPACE = "natan-wadimors-team-6617";
 const videos = [
-  {id:"Hf0yppWn1", title:"Video 1", views:1250},
-  {id:"HbhIPj8T1", title:"Video 2", views:1100},
-  {id:"iuwE5vy51", title:"Video 3", views:980},
-  {id:"6CoMKvAH1", title:"Video 4", views:870},
-  {id:"MgYfHc5f1", title:"Video 5", views:820},
-  {id:"yOIksd3f1", title:"Video 6", views:760},
-  {id:"ySZ0suqs1", title:"Video 7", views:710},
-  {id:"spqVql7I1", title:"Video 8", views:690},
-  {id:"Ojs6fhPW1", title:"Video 9", views:640},
-  {id:"lWoQo8By1", title:"Video 10", views:600},
-  {id:"Uu4k8eSf1", title:"Video 11", views:580},
-  {id:"Wt5owTuN1", title:"Video 12", views:540},
-  {id:"xK5TeY0a1", title:"Video 13", views:510},
-  {id:"ta1fJFRr1", title:"Video 14", views:480},
-  {id:"gqYxz1la1", title:"Video 15", views:450},
-  {id:"ReI9pXMH1", title:"Video 16", views:420},
-  {id:"Sqbg8u2b1", title:"Video 17", views:390},
-  {id:"Bi4sZDeB1", title:"Video 18", views:360},
-  {id:"WEuh5xat1", title:"Video 19", views:340},
-  {id:"wilsiLSI1", title:"Video 20", views:310},
-  {id:"3Q74n4hE1", title:"Video 21", views:280},
-  {id:"NMVc8iMk1", title:"Video 22", views:250},
-  {id:"SC6uOI4o1", title:"Video 23", views:220},
-  {id:"srZakbKv1", title:"Video 24", views:190},
-  {id:"HAtEdQP11", title:"Video 25", views:160},
-  {id:"xG3fNNij1", title:"Video 26", views:130},
+  {id:"Hf0yppWn1", title:"Video 1", views:0},
+  {id:"HbhIPj8T1", title:"Video 2", views:0},
+  {id:"iuwE5vy51", title:"Video 3", views:0},
+  {id:"6CoMKvAH1", title:"Video 4", views:0},
+  {id:"MgYfHc5f1", title:"Video 5", views:0},
+  {id:"yOIksd3f1", title:"Video 6", views:0},
+  {id:"ySZ0suqs1", title:"Video 7", views:0},
+  {id:"spqVql7I1", title:"Video 8", views:0},
+  {id:"Ojs6fhPW1", title:"Video 9", views:0},
+  {id:"lWoQo8By1", title:"Video 10", views:0},
+  {id:"Uu4k8eSf1", title:"Video 11", views:0},
+  {id:"Wt5owTuN1", title:"Video 12", views:0},
+  {id:"xK5TeY0a1", title:"Video 13", views:0},
+  {id:"ta1fJFRr1", title:"Video 14", views:0},
+  {id:"gqYxz1la1", title:"Video 15", views:0},
+  {id:"ReI9pXMH1", title:"Video 16", views:0},
+  {id:"Sqbg8u2b1", title:"Video 17", views:0},
+  {id:"Bi4sZDeB1", title:"Video 18", views:0},
+  {id:"WEuh5xat1", title:"Video 19", views:0},
+  {id:"wilsiLSI1", title:"Video 20", views:0},
+  {id:"3Q74n4hE1", title:"Video 21", views:0},
+  {id:"NMVc8iMk1", title:"Video 22", views:0},
+  {id:"SC6uOI4o1", title:"Video 23", views:0},
+  {id:"srZakbKv1", title:"Video 24", views:0},
+  {id:"HAtEdQP11", title:"Video 25", views:0},
+  {id:"xG3fNNij1", title:"Video 26", views:0},
 ];
 let currentPage = 1;
 const perPage = 12;
 let currentVideo = null;
 function getMp4(id){ return `https://cdn.slicedrive.com/${id}.mp4`; }
+function updateTotal(){
+  let total = videos.reduce((a,v) => a + v.views, 0);
+  document.getElementById('totalViews').textContent = total.toLocaleString('id-ID');
+}
 async function loadRealViews(){
   for(let v of videos){
     try{
       const r = await fetch(`https://api.countapi.xyz/get/natanweb-excellent/${v.id}`);
       const d = await r.json();
-      if(d && d.value !== undefined) v.views = v.views + d.value;
+      if(d && d.value !== undefined) v.views = d.value;
     }catch(e){}
   }
   updateTotal();
@@ -143,10 +146,6 @@ async function addView(id){
   if(sessionStorage.getItem('viewed_'+id)) return;
   sessionStorage.setItem('viewed_'+id,'1');
   try{ await fetch(`https://api.countapi.xyz/hit/natanweb-excellent/${id}`); }catch(e){}
-}
-function updateTotal(){
-  let total = videos.reduce((a,v)=>a+v.views,0);
-  document.getElementById('totalViews').textContent = total.toLocaleString('id-ID');
 }
 function toggleTheme(){
   document.body.classList.toggle('light');
@@ -240,6 +239,7 @@ async function likeVideo(){
 const params = new URLSearchParams(window.location.search);
 const videoId = params.get('v');
 render();
+updateTotal();
 loadRealViews();
 if(videoId){ openVideo(videoId); }
 document.addEventListener('contextmenu', e => e.preventDefault());
