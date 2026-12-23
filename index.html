@@ -33,7 +33,7 @@ video { border-radius:15px; width:100%; }
   <video controls onplay="tambahViewGlobal('video1')">
     <source src="videos/video1.mp4" type="video/mp4">
   </video>
-  <p class="view">👁️ Total Ditonton: <span id="count-video1">...</span>x</p>
+  <p class="view">👁️ Total Ditonton: <span id="count-video1">0</span>x</p>
 </div>
 
 <div class="box">
@@ -62,21 +62,24 @@ if (localStorage.getItem('ageVerified') === 'true') {
 }
 
 const NAMESPACE = 'ucdrive-natan';
+let sudahDihitung = {};
 
 function tambahViewGlobal(videoId) {
-  fetch(`https://api.countapi.xyz/hit/${NAMESPACE}/${videoId}`)
+  if (sudahDihitung[videoId]) return;
+  sudahDihitung[videoId] = true;
+  fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/${videoId}/up`)
     .then(res => res.json())
     .then(data => {
-      document.getElementById('count-' + videoId).innerText = data.value;
+      document.getElementById('count-' + videoId).innerText = data.count;
     })
     .catch(() => {});
 }
 
 function ambilViewGlobal(videoId) {
-  fetch(`https://api.countapi.xyz/get/${NAMESPACE}/${videoId}`)
+  fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/${videoId}/`)
     .then(res => res.json())
     .then(data => {
-      document.getElementById('count-' + videoId).innerText = data.value || 0;
+      document.getElementById('count-' + videoId).innerText = data.count || 0;
     })
     .catch(() => {
       document.getElementById('count-' + videoId).innerText = '0';
