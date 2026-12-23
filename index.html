@@ -4,116 +4,172 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EXCELLENT AREA - FULL UPDATE ✅</title>
+<script src="https://cdn.tailwindcss.com"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0a0a0a;color:#fff;padding-bottom:120px}
-body.light{background:#fff;color:#111}
-header{background:#111;border-bottom:3px solid #ffcc00;padding:15px;text-align:center;position:sticky;top:0;z-index:999}
-body.light header{background:#fff}
-.logo{font-size:28px;font-weight:900;color:#ffcc00}
-.logo span{color:#fff}
-body.light .logo span{color:#111}
-.sub{color:#ffcc00;font-size:13px;font-weight:bold;margin-top:4px}
-.controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-.controls button{background:#ffcc00;color:#000;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
-.controls button.dark{background:#222;color:#ffcc00;border:2px solid #ffcc00}
-#search{width:90%;max-width:500px;margin:15px auto;display:block;padding:12px 16px;border-radius:25px;border:2px solid #ffcc00;background:#1a1a1a;color:#fff;font-size:16px;outline:none}
-body.light #search{background:#fff;color:#111}
-.stats{display:flex;gap:10px;justify-content:center;margin:10px}
-.stats div{background:#1a1a1a;border:1px solid #ffcc00;padding:8px 14px;border-radius:20px;font-weight:bold}
-body.light .stats div{background:#fff}
-.ad{margin:15px auto;text-align:center;max-width:728px}
-.trending-wrap{padding:0 15px}
-.trending-wrap h2{color:#ffcc00;font-size:20px;margin:15px 0 10px}
-#trendingGrid{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px}
-.trend-card{min-width:140px;background:#1a1a1a;border:2px solid #ffcc00;border-radius:12px;overflow:hidden;cursor:pointer;position:relative}
-body.light .trend-card{background:#fff}
-.trend-card img{width:100%;height:90px;object-fit:cover;display:block}
-.badge{position:absolute;top:6px;left:6px;background:#ff0000;color:#fff;font-weight:900;padding:4px 8px;border-radius:12px;font-size:12px}
-.trend-info{padding:8px}
-.trend-info b{font-size:13px}
-.trend-info p{color:#ffcc00;font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:15px;padding:15px}
-.card{background:#1a1a1a;border-radius:12px;overflow:hidden;cursor:pointer;border:1px solid #333}
-body.light .card{background:#f5f5f5}
-.card img{width:100%;height:110px;object-fit:cover;display:block}
-.card .info{padding:10px}
-.card h3{font-size:14px;margin-bottom:6px}
-.card p{font-size:12px;color:#ffcc00;font-weight:bold}
-.card button{background:#ffcc00;color:#000;border:none;padding:6px 10px;border-radius:15px;font-weight:bold;cursor:pointer;margin-top:6px}
-.pagination{display:flex;justify-content:center;gap:8px;margin:20px;flex-wrap:wrap}
-.pagination button{background:#222;color:#ffcc00;border:2px solid #ffcc00;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
-.pagination button.active{background:#ffcc00;color:#000}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:9999;align-items:center;justify-content:center;padding:20px}
-.modal.show{display:flex}
-.modal-box{background:#111;border:2px solid #ffcc00;border-radius:16px;padding:20px;max-width:420px;width:100%;text-align:center}
-.modal-box img{width:100%;border-radius:10px;margin-bottom:12px}
-.modal-box a{background:#ffcc00;color:#000;padding:12px 20px;border-radius:25px;font-weight:900;text-decoration:none;display:block;margin:10px 0}
-.close{background:#222;color:#fff;border:none;padding:8px 16px;border-radius:20px;cursor:pointer}
-@media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr)}}
+body{background:#0f0f0f;color:#fff;font-family:sans-serif}
+.light{background:#fff;color:#111}
+.card{background:#1e1e1e;border-radius:12px;overflow:hidden;cursor:pointer}
+.light .card{background:#f1f1f1}
+.thumb{width:100%;aspect-ratio:16/9;object-fit:cover}
+.vignette{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 180px rgba(0,0,0,.7);z-index:5}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">EXCELLENT <span>AREA</span></div>
-<div class="sub">FULL UPDATE ✅</div>
-<div class="controls">
-<button onclick="refreshPage()">🔄 Refresh</button>
-<button class="dark" onclick="toggleTheme()">🌙 / ☀️ Mode</button>
-<button onclick="showHistory()">📜 Riwayat</button>
+<div class="vignette"></div>
+
+<div class="max-w-6xl mx-auto p-4">
+  <div class="flex justify-between items-center">
+    <div>
+      <h1 class="text-2xl font-bold">EXCELLENT AREA</h1>
+      <p class="text-sm opacity-70">FULL UPDATE ✅</p>
+    </div>
+    <div class="flex gap-2">
+      <button onclick="toggleTheme()" class="bg-gray-700 px-3 py-2 rounded">🌙☀️</button>
+      <button onclick="refreshPage()" class="bg-gray-700 px-3 py-2 rounded">🔄</button>
+      <button onclick="showHistory()" class="bg-gray-700 px-3 py-2 rounded">📜 Riwayat</button>
+    </div>
+  </div>
+
+  <input id="search" onkeyup="currentPage=1;renderVideos()" placeholder="🔍 Cari video..." class="w-full mt-4 p-3 rounded text-black">
+
+  <p id="totalViews" class="mt-3 text-sm opacity-80"></p>
+
+  <h2 class="mt-6 font-bold">🔥 Video Trending</h2>
+  <div id="trending" class="flex gap-3 overflow-x-auto mt-2 pb-2"></div>
+
+  <div id="grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-6"></div>
+
+  <div id="pagination" class="flex justify-center gap-2 mt-6"></div>
 </div>
-</header>
-<div class="ad">
-<script>atOptions={'key':'8db708cfeb21a7ad06b335a3612d1135','format':'iframe','height':60,'width':468,'params':{}};</script>
-<script data-cfasync="false" src="https://carwheelcn.com/22/8db708cfeb21a7ad06b335a3612d1135"></script>
+
+<!-- STICKY BANNER -->
+<div id="sticky" class="fixed bottom-0 left-0 right-0 bg-black/90 p-2 text-center z-40">
+  <p class="text-sm">📌 STICKY BANNER LU DI SINI BRO - GANTI LINK NYA</p>
+  <button onclick="document.getElementById('sticky').remove()" class="absolute right-2 top-1">✖</button>
 </div>
-<input id="search" placeholder="🔍 Cari video... Contoh: Video 1" onkeyup="renderVideos()">
-<div class="stats"><div>👁️ Total: <span id="totalViews">0</span></div><div>❤️ Like: <span id="totalLikes">0</span></div></div>
-<div class="trending-wrap"><h2>🔥 VIDEO TRENDING</h2><div id="trendingGrid"></div></div>
-<h2 style="color:#ffcc00;font-size:20px;margin:15px 15px 0;">📹 SEMUA VIDEO</h2>
-<div class="grid" id="videoGrid"></div>
-<div class="pagination" id="pagination"></div>
-<div class="ad">
-<script>atOptions={'key':'70863af5fea3675fdd76d7787c29d15b','format':'iframe','height':50,'width':320,'params':{}};</script>
-<script data-cfasync="false" src="https://carwheelcn.com/22/70863af5fea3675fdd76d7787c29d15b"></script>
+
+<!-- MODAL PLAYER -->
+<div id="modal" class="fixed inset-0 bg-black/90 hidden items-center justify-center z-50 p-4">
+  <div class="bg-[#1e1e1e] w-full max-w-3xl rounded-xl overflow-hidden">
+    <div class="flex justify-between p-3">
+      <b id="modalTitle"></b>
+      <button onclick="closeModal()">✖</button>
+    </div>
+    <iframe id="player" class="w-full aspect-video" frameborder="0" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+    <div class="p-3 flex gap-2">
+      <a id="downloadBtn" target="_blank" class="bg-red-600 px-4 py-2 rounded flex-1 text-center">⬇️ DOWNLOAD</a>
+      <button onclick="closeModal()" class="bg-gray-700 px-4 py-2 rounded">TUTUP</button>
+    </div>
+    <div class="px-3 pb-3"><a href="https://link-banner-modal.com" target="_blank" class="block bg-yellow-500 text-black text-center py-2 rounded">BANNER MODAL LU</a></div>
+  </div>
 </div>
-<div class="modal" id="modal"><div class="modal-box">
-<img id="modalImg" src="excellent-area.jpg">
-<h3 id="modalTitle">Video 1</h3>
-<p id="modalViews" style="color:#ffcc00;margin:8px 0"></p>
-<div class="ad">
-<script>atOptions={'key':'70863af5fea3675fdd76d7787c29d15b','format':'iframe','height':50,'width':320,'params':{}};</script>
-<script data-cfasync="false" src="https://carwheelcn.com/22/70863af5fea3675fdd76d7787c29d15b"></script>
-</div>
-<a id="modalLink" href="#" target="_blank">⬇️ DOWNLOAD SEKARANG</a>
-<button class="close" onclick="closeModal()">Tutup</button>
-</div></div>
+
 <script>
-const videos=[];
-for(let i=1;i<=28;i++){videos.push({id:i,title:"Video "+i,img:"excellent-area.jpg",link:"https://link-download-video-"+i+".com"});}
-let currentPage=1;const perPage=12;
-let likes=JSON.parse(localStorage.getItem('likes')||'{}');
-let views=JSON.parse(localStorage.getItem('views')||'{}');
-let history=JSON.parse(localStorage.getItem('history')||'[]');
-function renderTrending(){const sorted=[...videos].sort((a,b)=>(views[b.id]||0)-(views[a.id]||0)).slice(0,5);document.getElementById('trendingGrid').innerHTML=sorted.map((v,i)=>`<div class="trend-card" onclick="openModal(${v.id})"><div class="badge">#${i+1} 🔥</div><img src="${v.img}"><div class="trend-info"><b>${v.title}</b><p>👁️ ${views[v.id]||0} views</p></div></div>`).join('');}
-function renderVideos(){const q=document.getElementById('search').value.toLowerCase();const filtered=videos.filter(v=>v.title.toLowerCase().includes(q));const totalPages=Math.ceil(filtered.length/perPage);if(currentPage>totalPages)currentPage=1;const start=(currentPage-1)*perPage;const pageData=filtered.slice(start,start+perPage);document.getElementById('videoGrid').innerHTML=pageData.map(v=>`<div class="card" onclick="openModal(${v.id})"><img src="${v.img}"><div class="info"><h3>${v.title}</h3><p>👁️ ${views[v.id]||0} • ❤️ ${likes[v.id]||0}</p><button onclick="event.stopPropagation();likeVideo(${v.id})">❤️ Like</button></div></div>`).join('');let pag='';for(let i=1;i<=totalPages;i++){pag+=`<button class="${i==currentPage?'active':''}" onclick="goPage(${i})">${i}</button>`;}document.getElementById('pagination').innerHTML=pag;document.getElementById('totalViews').innerText=Object.values(views).reduce((a,b)=>a+b,0);document.getElementById('totalLikes').innerText=Object.values(likes).reduce((a,b)=>a+b,0);renderTrending();}
+const videos=[
+{title:"Video 1",link:"https://slicedrive.com/upload?v=Hf0yppWn1"},
+{title:"Video 2",link:"https://slicedrive.com/upload?v=HbhIPj8T1"},
+{title:"Video 3",link:"https://slicedrive.com/upload?v=iuwE5vy51"},
+{title:"Video 4",link:"https://slicedrive.com/upload?v=6CoMKvAH1"},
+{title:"Video 5",link:"https://slicedrive.com/upload?v=MgYfHc5f1"},
+{title:"Video 6",link:"https://slicedrive.com/upload?v=yOIksd3f1"},
+{title:"Video 7",link:"https://slicedrive.com/upload?v=ySZ0suqs1"},
+{title:"Video 8",link:"https://slicedrive.com/upload?v=spqVql7I1"},
+{title:"Video 9",link:"https://slicedrive.com/upload?v=Ojs6fhPW1"},
+{title:"Video 10",link:"https://slicedrive.com/upload?v=lWoQo8By1"},
+{title:"Video 11",link:"https://slicedrive.com/upload?v=Uu4k8eSf1"},
+{title:"Video 12",link:"https://slicedrive.com/upload?v=Wt5owTuN1"},
+{title:"Video 13",link:"https://slicedrive.com/upload?v=xK5TeY0a1"},
+{title:"Video 14",link:"https://slicedrive.com/upload?v=ta1fJFRr1"},
+{title:"Video 15",link:"https://slicedrive.com/upload?v=gqYxz1la1"},
+{title:"Video 16",link:"https://slicedrive.com/upload?v=ReI9pXMH1"},
+{title:"Video 17",link:"https://slicedrive.com/upload?v=Sqbg8u2b1"},
+{title:"Video 18",link:"https://slicedrive.com/upload?v=Bi4sZDeB1"},
+{title:"Video 19",link:"https://slicedrive.com/upload?v=WEuh5xat1"},
+{title:"Video 20",link:"https://slicedrive.com/upload?v=wilsiLSI1"},
+{title:"Video 21",link:"https://slicedrive.com/upload?v=3Q74n4hE1"},
+{title:"Video 22",link:"https://slicedrive.com/upload?v=NMVc8iMk1"},
+{title:"Video 23",link:"https://slicedrive.com/upload?v=SC6uOI4o1"},
+{title:"Video 24",link:"https://slicedrive.com/upload?v=srZakbKv1"},
+{title:"Video 25",link:"https://slicedrive.com/upload?v=HAtEdQP11"},
+{title:"Video 26",link:"https://slicedrive.com/upload?v=xG3fNNij1"},
+{title:"Video 27",link:"https://slicedrv.com/upload?v=bnPFOEzc1"},
+{title:"Video 28",link:"https://slicedrv.com/upload?v=aASJRc9O1"}
+];
+
+videos.forEach((v,i)=>{
+  v.id=i+1;
+  v.thumb="excellent-area.jpg";
+  v.views=1000+Math.floor(Math.random()*9000);
+  v.likes=JSON.parse(localStorage.getItem('likes')||'{}')[v.id]||0;
+});
+
+let currentPage=1; const perPage=12;
+let historyArr=JSON.parse(localStorage.getItem('history')||'[]');
+
+function format(n){return n>=1000?(n/1000).toFixed(1)+'K':n}
+function getFiltered(){
+  let q=document.getElementById('search').value.toLowerCase();
+  return videos.filter(v=>v.title.toLowerCase().includes(q));
+}
+function renderVideos(){
+  let filtered=getFiltered();
+  let totalViews=filtered.reduce((a,v)=>a+v.views,0);
+  document.getElementById('totalViews').innerText=`👁️ Total Views: ${format(totalViews)} | ${filtered.length} Video`;
+  let start=(currentPage-1)*perPage;
+  let page=filtered.slice(start,start+perPage);
+  document.getElementById('grid').innerHTML=page.map(v=>`
+    <div class="card" onclick="playVideo(${v.id})">
+      <img src="${v.thumb}" class="thumb">
+      <div class="p-3">
+        <p class="font-bold text-sm">${v.title}</p>
+        <p class="text-xs opacity-70">👁️ ${format(v.views)}</p>
+        <button onclick="event.stopPropagation();likeVideo(${v.id})" class="mt-2 bg-red-600 px-3 py-1 rounded text-sm">❤️ ${v.likes}</button>
+      </div>
+    </div>`).join('');
+  renderPagination(filtered.length);
+  renderTrending();
+}
+function renderPagination(total){
+  let pages=Math.ceil(total/perPage);
+  let html='';
+  for(let i=1;i<=pages;i++) html+=`<button onclick="goPage(${i})" class="px-3 py-1 rounded ${i==currentPage?'bg-red-600':'bg-gray-700'}">${i}</button>`;
+  document.getElementById('pagination').innerHTML=html;
+}
+function renderTrending(){
+  let trend=[...videos].sort((a,b)=>b.views-a.views).slice(0,5);
+  document.getElementById('trending').innerHTML=trend.map(v=>`
+    <div onclick="playVideo(${v.id})" class="min-w-[160px] cursor-pointer">
+      <img src="${v.thumb}" class="thumb rounded">
+      <p class="text-xs mt-1">${v.title} 🔥 ${format(v.views)}</p>
+    </div>`).join('');
+}
 function goPage(p){currentPage=p;renderVideos();window.scrollTo(0,0);}
-function likeVideo(id){likes[id]=(likes[id]||0)+1;localStorage.setItem('likes',JSON.stringify(likes));renderVideos();}
-function openModal(id){const v=videos.find(x=>x.id==id);views[id]=(views[id]||0)+1;localStorage.setItem('views',JSON.stringify(views));history.unshift(v.title);localStorage.setItem('history',JSON.stringify(history.slice(0,20)));document.getElementById('modalTitle').innerText=v.title;document.getElementById('modalImg').src=v.img;document.getElementById('modalViews').innerText="👁️ "+views[id]+" views";document.getElementById('modalLink').href=v.link;document.getElementById('modal').classList.add('show');renderVideos();}
-function closeModal(){document.getElementById('modal').classList.remove('show');}
+function likeVideo(id){
+  let v=videos.find(x=>x.id==id); v.likes++;
+  let likes=JSON.parse(localStorage.getItem('likes')||'{}'); likes[id]=v.likes; localStorage.setItem('likes',JSON.stringify(likes));
+  renderVideos();
+}
+function playVideo(id){
+  let v=videos.find(x=>x.id==id);
+  v.views++;
+  historyArr.unshift(v.title); historyArr=[...new Set(historyArr)].slice(0,20);
+  localStorage.setItem('history',JSON.stringify(historyArr));
+  document.getElementById('modalTitle').innerText=v.title;
+  document.getElementById('player').src=v.link;
+  document.getElementById('downloadBtn').href=v.link;
+  let m=document.getElementById('modal'); m.classList.remove('hidden'); m.classList.add('flex');
+  renderVideos();
+}
+function closeModal(){
+  document.getElementById('player').src='';
+  let m=document.getElementById('modal'); m.classList.add('hidden'); m.classList.remove('flex');
+}
 function toggleTheme(){document.body.classList.toggle('light');}
 function refreshPage(){location.reload();}
-function showHistory(){alert("Riwayat:\n"+(history.join("\n")||"Belum ada bro!"));}
+function showHistory(){alert('📜 Riwayat:\n\n'+(historyArr.join('\n')||'Belum ada bro!'));}
+
+setTimeout(()=>{let s=document.getElementById('sticky'); if(s) s.remove();},30000);
 renderVideos();
 </script>
-<div id="stickyBottom" style="position:fixed;bottom:0;left:0;right:0;z-index:99999;display:flex;justify-content:center;background:rgba(0,0,0,0.92);padding:8px 0 10px;border-top:2px solid #ffcc00;">
-<button onclick="document.getElementById('stickyBottom').style.display='none'" style="position:absolute;right:10px;top:4px;background:#ffcc00;color:#000;border:none;border-radius:50%;width:24px;height:24px;font-weight:900;cursor:pointer;font-size:16px;line-height:1;">×</button>
-<div style="text-align:center;">
-<script>atOptions={'key':'70863af5fea3675fdd76d7787c29d15b','format':'iframe','height':50,'width':320,'params':{}};</script>
-<script data-cfasync="false" src="https://carwheelcn.com/22/70863af5fea3675fdd76d7787c29d15b"></script>
-</div></div>
-<script data-cfasync="false" src="https://carwheelcn.com/14/ed4745f40534f516b17dbdc282efd92f"></script>
-<script data-cfasync="false" src="https://sufae.com/1/153a9ddbd7ec591956e6c3e88db2be12"></script>
-<script>setTimeout(function(){var el=document.getElementById('stickyBottom');if(el)el.style.display='none';},30000);</script>
 </body>
 </html>
