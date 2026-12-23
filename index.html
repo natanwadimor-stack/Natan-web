@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>UC DRIVE</title>
+<title>EXCELLENT AREA - Nonton Video Viral Terbaru</title>
+<meta name="description" content="EXCELLENT AREA - Nonton Video Viral Terbaru, Full Asupan Viral 18+ Terbaru">
+<meta name="keywords" content="UC Drive, Excellent Area, Nonton Video Viral, Asupan Viral, Video Viral Terbaru">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
 body { background:#111; color:white; font-family:sans-serif; text-align:center; padding:30px; }
 h1 { color:#00ffcc; }
@@ -14,6 +17,7 @@ a { background:#229ED9; color:white; padding:15px 25px; border-radius:30px; text
 .page-btn.active { background:#00ffcc; color:black; }
 .thumb { background:#000; height:250px; border-radius:15px; display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; border:2px solid #333; }
 .thumb:hover { border-color:#00ffcc; }
+.judul { color:white; font-weight:bold; font-size:18px; margin:10px 0 5px 0; text-align:left; }
 </style>
 </head>
 <body>
@@ -35,8 +39,8 @@ a { background:#229ED9; color:white; padding:15px 25px; border-radius:30px; text
   </div>
 </div>
 
-<h1>UC DRIVE 🔥</h1>
-<p>FULL ASUPAN CEK TELEGRAM</p>
+<h1>EXCELLENT AREA 🔥</h1>
+<p>Nonton Video Viral Terbaru - Full Asupan Cek Telegram</p>
 
 <div id="videoContainer"></div>
 
@@ -45,7 +49,7 @@ a { background:#229ED9; color:white; padding:15px 25px; border-radius:30px; text
 <div class="box">
 <a href="https://t.me/ucdrive_bot">FULL ASUPAN CEK TELEGRAM</a>
 <br>
-<a href="https://bicolink.com/C8LIjuKW" class="vip">JOIN VIP KIDS</a>
+<a href="https://bicolink.com/C8LIjuKW" class="vip">JOIN VIP KIDS - 30K</a>
 </div>
 
 <div class="box">
@@ -66,6 +70,32 @@ function verifyAge(yes) {
 if (localStorage.getItem('ageVerified') === 'true') {
   document.getElementById('ageGate').style.display = 'none';
 }
+
+const daftarJudul = [
+  'Video 1',
+  'Video 2',
+  'Video 3',
+  'Video 4',
+  'Video 5',
+  'Video 6',
+  'Video 7',
+  'Video 8',
+  'Video 9',
+  'Video 10',
+  'Video 11',
+  'Video 12',
+  'Video 13',
+  'Video 14',
+  'Video 15',
+  'Video 16',
+  'Video 17',
+  'Video 18',
+  'Video 19',
+  'Video 20',
+  'Video 21',
+  'Video 22',
+  'Video 23'
+];
 
 const daftarVideo = [
   'Hf0yppWn1',
@@ -142,14 +172,17 @@ function tampilkanVideo() {
   let selesai = mulai + perHalaman;
   let videoHalamanIni = daftarVideo.slice(mulai, selesai);
 
-  videoHalamanIni.forEach(function(id) {
+  videoHalamanIni.forEach(function(id, index) {
+    let nomorAsli = mulai + index;
+    let judul = daftarJudul[nomorAsli] || ('Video ' + (nomorAsli + 1));
     container.innerHTML += `
       <div class="box">
         <div class="thumb" onclick="bukaPlayer('${id}')">
           <span style="font-size:60px;">▶️</span>
           <p style="color:#00ffcc; font-weight:bold; margin-top:10px;">KLIK BUAT NONTON</p>
-          <p style="color:#888; font-size:12px;">UC DRIVE</p>
+          <p style="color:#888; font-size:12px;">EXCELLENT AREA</p>
         </div>
+        <p class="judul">${judul}</p>
         <button class="btn-nonton" onclick="tambahViewGlobal('${id}')">👁️ UDAH NONTON? KLIK DISINI</button>
         <p class="view">👁️ Total Ditonton: <span id="count-${id}">0</span>x</p>
       </div>
