@@ -3,289 +3,117 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EXCELLENT AREA</title>
+<title>EXCELLENT AREA - FULL UPDATE ✅</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:#0f0f0f;color:#fff;user-select:none}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0a0a0a;color:#fff;padding-bottom:120px}
 body.light{background:#fff;color:#111}
-body.light .card{background:#f1f1f1}
+header{background:#111;border-bottom:3px solid #ffcc00;padding:15px;text-align:center;position:sticky;top:0;z-index:999}
 body.light header{background:#fff}
-header{background:#1a1a1a;padding:15px;text-align:center;position:sticky;top:0;z-index:10}
-header h1{color:#ffcc00}
-#search{width:90%;max-width:400px;padding:10px;margin-top:10px;border-radius:20px;border:none}
-#sort{padding:8px;border-radius:20px;margin-top:10px;border:none;font-weight:bold}
-.top-btn{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
-.top-btn a{text-decoration:none;padding:10px 18px;border-radius:20px;font-weight:bold;font-size:13px;color:#fff}
-.btn-tele{background:#229ED9}
-.btn-vip{background:linear-gradient(45deg,#ffcc00,#ff6600);color:#000}
-.btn-theme{background:#333;color:#fff;border:none;padding:10px 18px;border-radius:20px;font-weight:bold;cursor:pointer}
-#historyBox{display:none;padding:10px 15px}
-#historyBox h3{color:#ffcc00;font-size:14px;margin-bottom:8px}
-.history-row{display:flex;gap:10px;overflow-x:auto}
-.history-row .card{min-width:120px}
-.container{padding:15px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:15px}
-.card{background:#1e1e1e;border-radius:12px;overflow:hidden;cursor:pointer;position:relative}
-.card img{width:100%;height:160px;object-fit:cover;background:#333;pointer-events:none}
-.card p{padding:10px 10px 2px;font-size:13px;font-weight:bold}
-.views{color:#aaa;font-size:11px;padding:0 10px 10px}
-.badge{position:absolute;top:8px;left:8px;background:red;color:#fff;padding:3px 8px;border-radius:12px;font-size:10px;font-weight:bold;z-index:2}
-.pagination{text-align:center;padding:20px}
-.pagination button{background:#ffcc00;border:none;padding:8px 14px;margin:2px;border-radius:8px;font-weight:bold;cursor:pointer}
-.pagination button.active{background:#fff}
-#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.97);z-index:100;flex-direction:column;align-items:center;justify-content:center;padding:15px;overflow-y:auto}
-.video-wrap{position:relative;width:100%;max-width:800px}
-#modal video{width:100%;max-height:70vh;border-radius:12px;background:#000;display:block}
-.watermark{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.6);color:#ffcc00;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:bold;pointer-events:none}
-#closeBtn{background:red;color:#fff;border:none;padding:10px 20px;border-radius:20px;margin-top:15px;font-weight:bold;cursor:pointer}
-#shareBtn{background:#25D366;color:#fff;border:none;padding:10px 20px;border-radius:20px;margin-top:10px;font-weight:bold;cursor:pointer}
-#likeBtn{background:#ff2e63;color:#fff;border:none;padding:10px 20px;border-radius:20px;margin-top:10px;font-weight:bold;cursor:pointer}
-.modal-btn{display:flex;gap:10px;justify-content:center;margin-top:10px;flex-wrap:wrap}
-.modal-btn a{text-decoration:none;padding:10px 16px;border-radius:20px;font-weight:bold;font-size:13px;color:#fff}
-.ad-box{text-align:center;padding:10px 0;overflow:hidden}
-.float-tele{position:fixed;bottom:70px;right:15px;background:#229ED9;color:#fff;padding:12px 16px;border-radius:30px;font-weight:bold;text-decoration:none;z-index:99;font-size:13px;box-shadow:0 4px 15px rgba(0,0,0,.5)}
+.logo{font-size:28px;font-weight:900;color:#ffcc00}
+.logo span{color:#fff}
+body.light .logo span{color:#111}
+.sub{color:#ffcc00;font-size:13px;font-weight:bold;margin-top:4px}
+.controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.controls button{background:#ffcc00;color:#000;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
+.controls button.dark{background:#222;color:#ffcc00;border:2px solid #ffcc00}
+#search{width:90%;max-width:500px;margin:15px auto;display:block;padding:12px 16px;border-radius:25px;border:2px solid #ffcc00;background:#1a1a1a;color:#fff;font-size:16px;outline:none}
+body.light #search{background:#fff;color:#111}
+.stats{display:flex;gap:10px;justify-content:center;margin:10px}
+.stats div{background:#1a1a1a;border:1px solid #ffcc00;padding:8px 14px;border-radius:20px;font-weight:bold}
+body.light .stats div{background:#fff}
+.ad{margin:15px auto;text-align:center;max-width:728px}
+.trending-wrap{padding:0 15px}
+.trending-wrap h2{color:#ffcc00;font-size:20px;margin:15px 0 10px}
+#trendingGrid{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px}
+.trend-card{min-width:140px;background:#1a1a1a;border:2px solid #ffcc00;border-radius:12px;overflow:hidden;cursor:pointer;position:relative}
+body.light .trend-card{background:#fff}
+.trend-card img{width:100%;height:90px;object-fit:cover;display:block}
+.badge{position:absolute;top:6px;left:6px;background:#ff0000;color:#fff;font-weight:900;padding:4px 8px;border-radius:12px;font-size:12px}
+.trend-info{padding:8px}
+.trend-info b{font-size:13px}
+.trend-info p{color:#ffcc00;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:15px;padding:15px}
+.card{background:#1a1a1a;border-radius:12px;overflow:hidden;cursor:pointer;border:1px solid #333}
+body.light .card{background:#f5f5f5}
+.card img{width:100%;height:110px;object-fit:cover;display:block}
+.card .info{padding:10px}
+.card h3{font-size:14px;margin-bottom:6px}
+.card p{font-size:12px;color:#ffcc00;font-weight:bold}
+.card button{background:#ffcc00;color:#000;border:none;padding:6px 10px;border-radius:15px;font-weight:bold;cursor:pointer;margin-top:6px}
+.pagination{display:flex;justify-content:center;gap:8px;margin:20px;flex-wrap:wrap}
+.pagination button{background:#222;color:#ffcc00;border:2px solid #ffcc00;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
+.pagination button.active{background:#ffcc00;color:#000}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:9999;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modal-box{background:#111;border:2px solid #ffcc00;border-radius:16px;padding:20px;max-width:420px;width:100%;text-align:center}
+.modal-box img{width:100%;border-radius:10px;margin-bottom:12px}
+.modal-box a{background:#ffcc00;color:#000;padding:12px 20px;border-radius:25px;font-weight:900;text-decoration:none;display:block;margin:10px 0}
+.close{background:#222;color:#fff;border:none;padding:8px 16px;border-radius:20px;cursor:pointer}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr)}}
 </style>
-<script data-cfasync="false" src="https://sufae.com/1/153a9ddbd7ec591956e6c3e88db2be12"></script>
-<script data-cfasync="false" src="https://carwheelcn.com/14/ed4745f40534f516b17dbdc282efd92f"></script>
 </head>
-<body oncontextmenu="return false">
+<body>
 <header>
-<h1>EXCELLENT AREA</h1>
-<div style="color:#aaa;font-size:12px">👁️ Total Views: <span id="totalViews">0</span></div>
-<input id="search" placeholder="Cari video..." onkeyup="render()">
-<select id="sort" onchange="render()">
-<option value="default">Urutan Default</option>
-<option value="views">Paling Banyak Ditonton</option>
-<option value="az">A - Z</option>
-<option value="new">Terbaru</option>
-</select>
-<div class="top-btn">
-<a class="btn-tele" href="https://t.me/ucdrive_bot" target="_blank">✈️ JOIN TELEGRAM</a>
-<a class="btn-vip" href="https://bicolink.com/C8LIjuKW" target="_blank">👑 CH VIP 30K</a>
-<button class="btn-theme" onclick="toggleTheme()">☀️🌙 Mode</button>
-<button class="btn-theme" onclick="location.reload(true)">🔄 REFRESH</button>
+<div class="logo">EXCELLENT <span>AREA</span></div>
+<div class="sub">FULL UPDATE ✅</div>
+<div class="controls">
+<button onclick="refreshPage()">🔄 Refresh</button>
+<button class="dark" onclick="toggleTheme()">🌙 / ☀️ Mode</button>
+<button onclick="showHistory()">📜 Riwayat</button>
 </div>
 </header>
-<div id="historyBox"><h3>🕒 Terakhir Ditonton</h3><div class="history-row" id="historyRow"></div></div>
-<div class="ad-box">
+<div class="ad">
 <script>atOptions={'key':'8db708cfeb21a7ad06b335a3612d1135','format':'iframe','height':60,'width':468,'params':{}};</script>
 <script data-cfasync="false" src="https://carwheelcn.com/22/8db708cfeb21a7ad06b335a3612d1135"></script>
 </div>
-<div class="container" id="grid"></div>
+<input id="search" placeholder="🔍 Cari video... Contoh: Video 1" onkeyup="renderVideos()">
+<div class="stats"><div>👁️ Total: <span id="totalViews">0</span></div><div>❤️ Like: <span id="totalLikes">0</span></div></div>
+<div class="trending-wrap"><h2>🔥 VIDEO TRENDING</h2><div id="trendingGrid"></div></div>
+<h2 style="color:#ffcc00;font-size:20px;margin:15px 15px 0;">📹 SEMUA VIDEO</h2>
+<div class="grid" id="videoGrid"></div>
 <div class="pagination" id="pagination"></div>
-<div class="ad-box">
+<div class="ad">
 <script>atOptions={'key':'70863af5fea3675fdd76d7787c29d15b','format':'iframe','height':50,'width':320,'params':{}};</script>
 <script data-cfasync="false" src="https://carwheelcn.com/22/70863af5fea3675fdd76d7787c29d15b"></script>
 </div>
-<a class="float-tele" href="https://t.me/ucdrive_bot" target="_blank">✈️ JOIN TELEGRAM</a>
-<div id="modal">
-<h2 id="modalTitle" style="margin-bottom:10px;text-align:center"></h2>
-<div class="video-wrap">
-<video id="player" controls playsinline controlsList="nodownload nofullscreen" disablepictureinpicture oncontextmenu="return false"></video>
-<div class="watermark">EXCELLENT AREA</div>
-</div>
-<div class="ad-box">
-<script>atOptions={'key':'70863af5fea3675fdd76d7787c29d15b','format':'iframe','height':250,'width':300,'params':{}};</script>
+<div class="modal" id="modal"><div class="modal-box">
+<img id="modalImg" src="excellent-area.jpg">
+<h3 id="modalTitle">Video 1</h3>
+<p id="modalViews" style="color:#ffcc00;margin:8px 0"></p>
+<div class="ad">
+<script>atOptions={'key':'70863af5fea3675fdd76d7787c29d15b','format':'iframe','height':50,'width':320,'params':{}};</script>
 <script data-cfasync="false" src="https://carwheelcn.com/22/70863af5fea3675fdd76d7787c29d15b"></script>
 </div>
-<div class="modal-btn">
-<a class="btn-tele" href="https://t.me/ucdrive_bot" target="_blank">✈️ JOIN TELEGRAM</a>
-<a class="btn-vip" href="https://bicolink.com/C8LIjuKW" target="_blank">👑 CH VIP 30K</a>
-</div>
-<button id="likeBtn" onclick="likeVideo()">❤️ Suka <span id="likeCount">0</span></button>
-<button id="shareBtn" onclick="shareVideo()">SALIN LINK VIDEO INI</button>
-<button id="closeBtn" onclick="closeVideo()">TUTUP X</button>
-</div>
+<a id="modalLink" href="#" target="_blank">⬇️ DOWNLOAD SEKARANG</a>
+<button class="close" onclick="closeModal()">Tutup</button>
+</div></div>
 <script>
-const videos = [
-  {id:"Hf0yppWn1", title:"Video 1", views:0},
-  {id:"HbhIPj8T1", title:"Video 2", views:0},
-  {id:"iuwE5vy51", title:"Video 3", views:0},
-  {id:"6CoMKvAH1", title:"Video 4", views:0},
-  {id:"MgYfHc5f1", title:"Video 5", views:0},
-  {id:"yOIksd3f1", title:"Video 6", views:0},
-  {id:"ySZ0suqs1", title:"Video 7", views:0},
-  {id:"spqVql7I1", title:"Video 8", views:0},
-  {id:"Ojs6fhPW1", title:"Video 9", views:0},
-  {id:"lWoQo8By1", title:"Video 10", views:0},
-  {id:"Uu4k8eSf1", title:"Video 11", views:0},
-  {id:"Wt5owTuN1", title:"Video 12", views:0},
-  {id:"xK5TeY0a1", title:"Video 13", views:0},
-  {id:"ta1fJFRr1", title:"Video 14", views:0},
-  {id:"gqYxz1la1", title:"Video 15", views:0},
-  {id:"ReI9pXMH1", title:"Video 16", views:0},
-  {id:"Sqbg8u2b1", title:"Video 17", views:0},
-  {id:"Bi4sZDeB1", title:"Video 18", views:0},
-  {id:"WEuh5xat1", title:"Video 19", views:0},
-  {id:"wilsiLSI1", title:"Video 20", views:0},
-  {id:"3Q74n4hE1", title:"Video 21", views:0},
-  {id:"NMVc8iMk1", title:"Video 22", views:0},
-  {id:"SC6uOI4o1", title:"Video 23", views:0},
-  {id:"srZakbKv1", title:"Video 24", views:0},
-  {id:"HAtEdQP11", title:"Video 25", views:0},
-  {id:"xG3fNNij1", title:"Video 26", views:0},
-  {id:"bnPFOEzc1", title:"Video 27", views:0},
-  {id:"aASJRc9O1", title:"Video 28", views:0},
-];
-let currentPage = 1;
-const perPage = 12;
-let currentVideo = null;
-let totalAll = parseInt(localStorage.getItem('total-all')||'0');
-function getMp4(id){ return `https://cdn.slicedrive.com/${id}.mp4`; }
-function updateTotal(){
-  document.getElementById('totalViews').textContent = totalAll.toLocaleString('id-ID');
-}
-async function loadRealViews(){
-  let saved = JSON.parse(localStorage.getItem('myviews')||'{}');
-  videos.forEach(v=>{ if(saved[v.id]) v.views = saved[v.id]; });
-  updateTotal();
-  render();
-  await Promise.all(videos.map(async v=>{
-    try{
-      const r = await fetch(`https://countapi.mileshilliard.com/api/v1/get/natanweb-excellent-${v.id}`);
-      const d = await r.json();
-      const val = d.value ?? d.count ?? 0;
-      if(val > v.views){
-        v.views = val;
-        saved[v.id] = val;
-      }
-    }catch(e){}
-  }));
-  localStorage.setItem('myviews', JSON.stringify(saved));
-  try{
-    const r = await fetch(`https://countapi.mileshilliard.com/api/v1/get/natanweb-excellent-total-all`);
-    const d = await r.json();
-    const val = d.value ?? d.count ?? 0;
-    if(val > totalAll){
-      totalAll = val;
-      localStorage.setItem('total-all', totalAll);
-    }
-  }catch(e){}
-  updateTotal();
-  render();
-}
-async function addView(id){
-  if(sessionStorage.getItem('viewed_'+id)) return;
-  sessionStorage.setItem('viewed_'+id,'1');
-  let saved = JSON.parse(localStorage.getItem('myviews')||'{}');
-  saved[id] = (saved[id]||0) + 1;
-  localStorage.setItem('myviews', JSON.stringify(saved));
-  totalAll++;
-  localStorage.setItem('total-all', totalAll);
-  updateTotal();
-  try{ await fetch(`https://countapi.mileshilliard.com/api/v1/hit/natanweb-excellent-${id}`); }catch(e){}
-  try{
-    const r = await fetch(`https://countapi.mileshilliard.com/api/v1/hit/natanweb-excellent-total-all`);
-    const d = await r.json();
-    const val = d.value ?? d.count ?? 0;
-    if(val > totalAll){
-      totalAll = val;
-      localStorage.setItem('total-all', totalAll);
-      updateTotal();
-    }
-  }catch(e){}
-}
-function toggleTheme(){
-  document.body.classList.toggle('light');
-  localStorage.setItem('theme', document.body.classList.contains('light')?'light':'dark');
-}
-if(localStorage.getItem('theme')==='light') document.body.classList.add('light');
-function renderHistory(){
-  let hist = JSON.parse(localStorage.getItem('history')||'[]');
-  let box = document.getElementById('historyBox');
-  if(!hist.length){ box.style.display='none'; return; }
-  box.style.display='block';
-  document.getElementById('historyRow').innerHTML = hist.slice(0,8).map(id=>{
-    let v = videos.find(x=>x.id===id); if(!v) return '';
-    return `<div class="card" onclick="openVideo('${v.id}')"><img src="excellent-area.jpg"><p>${v.title}</p></div>`;
-  }).join('');
-}
-function saveHistory(id){
-  let hist = JSON.parse(localStorage.getItem('history')||'[]');
-  hist = [id, ...hist.filter(x=>x!==id)].slice(0,10);
-  localStorage.setItem('history', JSON.stringify(hist));
-  renderHistory();
-}
-function render(){
-  const q = document.getElementById('search').value.toLowerCase();
-  const sort = document.getElementById('sort').value;
-  let filtered = videos.filter(v => v.title.toLowerCase().includes(q));
-  if(sort==='views') filtered.sort((a,b)=>b.views-a.views);
-  if(sort==='az') filtered.sort((a,b)=>a.title.localeCompare(b.title));
-  if(sort==='new') filtered.reverse();
-  const totalPages = Math.ceil(filtered.length / perPage) || 1;
-  if(currentPage > totalPages) currentPage = totalPages;
-  const start = (currentPage-1)*perPage;
-  const pageItems = filtered.slice(start, start+perPage);
-  document.getElementById('grid').innerHTML = pageItems.map(v => `
-    <div class="card" onclick="openVideo('${v.id}')">
-      ${v.views>1000?'<div class="badge">🔥 TRENDING</div>':''}
-      <img src="excellent-area.jpg">
-      <p>${v.title}</p>
-      <p class="views">👁️ ${v.views.toLocaleString('id-ID')} views</p>
-    </div>`).join('');
-  let pag='';
-  for(let i=1;i<=totalPages;i++){ pag+=`<button class="${i==currentPage?'active':''}" onclick="goPage(${i})">${i}</button>`; }
-  document.getElementById('pagination').innerHTML = pag;
-  renderHistory();
-}
-function goPage(p){ currentPage=p; render(); window.scrollTo(0,0); }
-function openVideo(id){
-  const v = videos.find(x => x.id === id);
-  if(!v) return;
-  currentVideo = v;
-  v.views++;
-  addView(id);
-  saveHistory(id);
-  document.getElementById('modalTitle').innerText = v.title;
-  const player = document.getElementById('player');
-  player.src = getMp4(id);
-  document.getElementById('modal').style.display = 'flex';
-  history.pushState(null,'', '?v='+id);
-  loadLikes(id);
-  player.play().catch(()=>{});
-}
-function closeVideo(){
-  const player = document.getElementById('player');
-  player.pause(); player.src='';
-  document.getElementById('modal').style.display='none';
-  history.pushState(null,'', window.location.pathname);
-  render();
-}
-function shareVideo(){
-  if(!currentVideo) return;
-  const link = window.location.origin + window.location.pathname + '?v=' + currentVideo.id;
-  navigator.clipboard.writeText(link);
-  alert('Link ' + currentVideo.title + ' udah di copy bro!');
-}
-async function loadLikes(id){
-  try{
-    const r = await fetch(`https://countapi.mileshilliard.com/api/v1/get/natanweb-excellent-like-${id}`);
-    const d = await r.json();
-    document.getElementById('likeCount').textContent = d.value ?? d.count ?? 0;
-  }catch(e){ document.getElementById('likeCount').textContent = localStorage.getItem('like_'+id)||0; }
-}
-async function likeVideo(){
-  if(!currentVideo) return;
-  if(localStorage.getItem('liked_'+currentVideo.id)) { alert('Udah lu suka bro!'); return; }
-  localStorage.setItem('liked_'+currentVideo.id,'1');
-  let c = parseInt(document.getElementById('likeCount').textContent||'0')+1;
-  document.getElementById('likeCount').textContent = c;
-  try{ await fetch(`https://countapi.mileshilliard.com/api/v1/hit/natanweb-excellent-like-${currentVideo.id}`); }catch(e){}
-}
-const params = new URLSearchParams(window.location.search);
-const videoId = params.get('v');
-render();
-updateTotal();
-loadRealViews();
-if(videoId){ openVideo(videoId); }
-document.addEventListener('contextmenu', e => e.preventDefault());
-document.addEventListener('keydown', e => {
-  if(e.key === 'F12') e.preventDefault();
-  if(e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) e.preventDefault();
-  if(e.ctrlKey && e.key === 'U') e.preventDefault();
-  if(e.ctrlKey && e.key === 'S') e.preventDefault();
-});
-document.addEventListener('dragstart', e => e.preventDefault());
+const videos=[];
+for(let i=1;i<=28;i++){videos.push({id:i,title:"Video "+i,img:"excellent-area.jpg",link:"https://link-download-video-"+i+".com"});}
+let currentPage=1;const perPage=12;
+let likes=JSON.parse(localStorage.getItem('likes')||'{}');
+let views=JSON.parse(localStorage.getItem('views')||'{}');
+let history=JSON.parse(localStorage.getItem('history')||'[]');
+function renderTrending(){const sorted=[...videos].sort((a,b)=>(views[b.id]||0)-(views[a.id]||0)).slice(0,5);document.getElementById('trendingGrid').innerHTML=sorted.map((v,i)=>`<div class="trend-card" onclick="openModal(${v.id})"><div class="badge">#${i+1} 🔥</div><img src="${v.img}"><div class="trend-info"><b>${v.title}</b><p>👁️ ${views[v.id]||0} views</p></div></div>`).join('');}
+function renderVideos(){const q=document.getElementById('search').value.toLowerCase();const filtered=videos.filter(v=>v.title.toLowerCase().includes(q));const totalPages=Math.ceil(filtered.length/perPage);if(currentPage>totalPages)currentPage=1;const start=(currentPage-1)*perPage;const pageData=filtered.slice(start,start+perPage);document.getElementById('videoGrid').innerHTML=pageData.map(v=>`<div class="card" onclick="openModal(${v.id})"><img src="${v.img}"><div class="info"><h3>${v.title}</h3><p>👁️ ${views[v.id]||0} • ❤️ ${likes[v.id]||0}</p><button onclick="event.stopPropagation();likeVideo(${v.id})">❤️ Like</button></div></div>`).join('');let pag='';for(let i=1;i<=totalPages;i++){pag+=`<button class="${i==currentPage?'active':''}" onclick="goPage(${i})">${i}</button>`;}document.getElementById('pagination').innerHTML=pag;document.getElementById('totalViews').innerText=Object.values(views).reduce((a,b)=>a+b,0);document.getElementById('totalLikes').innerText=Object.values(likes).reduce((a,b)=>a+b,0);renderTrending();}
+function goPage(p){currentPage=p;renderVideos();window.scrollTo(0,0);}
+function likeVideo(id){likes[id]=(likes[id]||0)+1;localStorage.setItem('likes',JSON.stringify(likes));renderVideos();}
+function openModal(id){const v=videos.find(x=>x.id==id);views[id]=(views[id]||0)+1;localStorage.setItem('views',JSON.stringify(views));history.unshift(v.title);localStorage.setItem('history',JSON.stringify(history.slice(0,20)));document.getElementById('modalTitle').innerText=v.title;document.getElementById('modalImg').src=v.img;document.getElementById('modalViews').innerText="👁️ "+views[id]+" views";document.getElementById('modalLink').href=v.link;document.getElementById('modal').classList.add('show');renderVideos();}
+function closeModal(){document.getElementById('modal').classList.remove('show');}
+function toggleTheme(){document.body.classList.toggle('light');}
+function refreshPage(){location.reload();}
+function showHistory(){alert("Riwayat:\n"+(history.join("\n")||"Belum ada bro!"));}
+renderVideos();
 </script>
+<div id="stickyBottom" style="position:fixed;bottom:0;left:0;right:0;z-index:99999;display:flex;justify-content:center;background:rgba(0,0,0,0.92);padding:8px 0 10px;border-top:2px solid #ffcc00;">
+<button onclick="document.getElementById('stickyBottom').style.display='none'" style="position:absolute;right:10px;top:4px;background:#ffcc00;color:#000;border:none;border-radius:50%;width:24px;height:24px;font-weight:900;cursor:pointer;font-size:16px;line-height:1;">×</button>
+<div style="text-align:center;">
+<script>atOptions={'key':'70863af5fea3675fdd76d7787c29d15b','format':'iframe','height':50,'width':320,'params':{}};</script>
+<script data-cfasync="false" src="https://carwheelcn.com/22/70863af5fea3675fdd76d7787c29d15b"></script>
+</div></div>
+<script data-cfasync="false" src="https://carwheelcn.com/14/ed4745f40534f516b17dbdc282efd92f"></script>
+<script data-cfasync="false" src="https://sufae.com/1/153a9ddbd7ec591956e6c3e88db2be12"></script>
+<script>setTimeout(function(){var el=document.getElementById('stickyBottom');if(el)el.style.display='none';},30000);</script>
 </body>
 </html>
