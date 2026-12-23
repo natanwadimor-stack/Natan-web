@@ -5,165 +5,282 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EXCELLENT AREA - FULL UPDATE ✅</title>
 <script src="https://cdn.tailwindcss.com"></script>
+
+<!-- ADSTERRA 1 - POPUNDER ATAS BRO! -->
+<script data-cfasync="false" src="https://carwheelcn.com/14/ed4745f40534f516b17dbdc282efd92f"></script>
+<!-- ADSTERRA 2 - POPUNDER KEDUA BRO! -->
+<script data-cfasync="false" src="https://carwheelcn.com/14/ed4745f40534f516b17dbdc282efd92f"></script>
+<!-- ADSTERRA - SOCIAL BAR BRO! -->
+<script data-cfasync="false" src="https://sufae.com/1/153a9ddbd7ec591956e6c3e88db2be12"></script>
+
 <style>
-body{background:#0a0a0a;color:#fff;font-family:Arial,sans-serif}
+body{background:#111;color:#fff;font-family:Arial,sans-serif}
 .light{background:#f5f5f5;color:#111}
-.light .card{background:#fff;color:#111}
-.header{background:linear-gradient(90deg,#e50914,#ff512f);padding:16px;position:sticky;top:0;z-index:40}
-.card{background:#1a1a1a;border-radius:16px;overflow:hidden;cursor:pointer;transition:.2s;border:1px solid #2a2a2a}
-.card:hover{transform:translateY(-4px);border-color:#e50914}
-.thumb{width:100%;aspect-ratio:16/9;object-fit:cover}
-.vignette{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 200px rgba(0,0,0,.8);z-index:5}
-.btn-gray{background:#2a2a2a;padding:8px 12px;border-radius:20px;font-size:13px}
-.trend-badge{background:#e50914;color:#fff;font-size:11px;padding:2px 8px;border-radius:20px}
+.light .card{background:#e8e8e8;color:#111}
+.card{background:#222;border-radius:12px;overflow:hidden;cursor:pointer;position:relative}
+.thumb{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.thumb-trend{width:100%;height:52px;object-fit:cover;display:block}
+.vignette{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 160px rgba(0,0,0,.7);z-index:5}
+.ad-box{display:flex;justify-content:center;margin:14px 0;overflow:hidden}
+select{appearance:none;-webkit-appearance:none}
+.badge-trend{position:absolute;top:8px;left:8px;background:#e50914;color:#fff;font-size:10px;font-weight:900;padding:3px 8px;border-radius:20px;z-index:10}
 </style>
 </head>
 <body oncontextmenu="return false">
 <div class="vignette"></div>
 
-<!-- HEADER -->
-<div class="header">
-  <div class="max-w-6xl mx-auto">
-    <div class="flex justify-between items-center flex-wrap gap-2">
-      <div>
-        <h1 class="text-xl md:text-2xl font-black">EXCELLENT AREA</h1>
-        <p class="text-xs opacity-90">FULL UPDATE ✅ • 28 VIDEO</p>
-      </div>
-      <div class="flex gap-2 flex-wrap">
-        <a href="https://bicolink.com/C8LIjuKW" target="_blank" class="bg-yellow-500 text-black px-4 py-2 rounded-full font-black text-sm">👑 VIP BOCIL</a>
-        <a href="https://t.me/ucdrive_bot" target="_blank" class="bg-sky-500 text-white px-4 py-2 rounded-full font-black text-sm">✈️ CH TELEGRAM</a>
-        <button onclick="toggleTheme()" class="btn-gray">🌙☀️</button>
-        <button onclick="refreshPage()" class="btn-gray">🔄</button>
-        <button onclick="showHistory()" class="btn-gray">📜 Riwayat</button>
-      </div>
+<div class="max-w-3xl mx-auto px-4 pb-28">
+  <h1 class="text-center text-[32px] md:text-[42px] font-black text-[#FFD400] tracking-wide mt-5 leading-none">EXCELLENT AREA</h1>
+  <p id="totalViews" class="text-center text-sm opacity-80 mt-1">👁️ Total Views: ...</p>
+  <p class="text-center text-[11px] opacity-50">🌍 Views GLOBAL - Nyatu buat semua penonton bro!</p>
+
+  <input id="search" onkeyup="currentPage=1;renderVideos()" placeholder="Cari video..." class="w-full mt-4 p-3 px-5 rounded-full text-black outline-none text-[15px]">
+
+  <div class="flex justify-center mt-3">
+    <div class="relative">
+      <select id="sort" onchange="currentPage=1;renderVideos()" class="bg-white text-black font-bold px-5 py-2 pr-10 rounded-full text-sm outline-none cursor-pointer">
+        <option value="default">Urutan Default</option>
+        <option value="views">Paling Banyak Ditonton</option>
+        <option value="likes">Paling Banyak Disukai</option>
+        <option value="az">Nama A-Z</option>
+      </select>
+      <span class="absolute right-4 top-1/2 -translate-y-1/2 text-black pointer-events-none text-xs">▼</span>
     </div>
-    <input id="search" onkeyup="currentPage=1;renderVideos()" placeholder="🔍 Cari video... Contoh: Video 1" class="w-full mt-3 p-3 rounded-full text-black outline-none">
+  </div>
+
+  <div class="flex gap-3 justify-center mt-4 flex-wrap">
+    <a href="https://t.me/ucdrive_bot" target="_blank" class="bg-[#29A9E0] text-white font-black px-6 py-3 rounded-full text-sm shadow">✈️ JOIN TELEGRAM</a>
+    <a href="https://bicolink.com/C8LIjuKW" target="_blank" class="bg-gradient-to-r from-yellow-400 to-orange-500 text-white font-black px-6 py-3 rounded-full text-sm shadow">👑 CH VIP 30K</a>
+  </div>
+
+  <div class="flex gap-3 justify-center mt-3">
+    <button onclick="toggleTheme()" class="bg-[#2b2b2b] text-white font-bold px-6 py-2.5 rounded-full text-sm">☀️🌙 Mode</button>
+    <button onclick="refreshPage()" class="bg-[#2b2b2b] text-white font-bold px-6 py-2.5 rounded-full text-sm">🔄 REFRESH</button>
+    <button onclick="showHistory()" class="bg-[#2b2b2b] text-white font-bold px-4 py-2.5 rounded-full text-sm">📜</button>
+  </div>
+
+  <div id="trending" class="flex gap-3 overflow-x-auto mt-5 pb-1"></div>
+
+  <!-- ADSTERRA 4 - BANNER 320x50 BRO! -->
+  <div class="ad-box">
+<script>atOptions={'key':'70863af5fea3675fdd76d7787c29d15b','format':'iframe','height':50,'width':320,'params':{}};</script>
+<script data-cfasync="false" src="https://carwheelcn.com/22/70863af5fea3675fdd76d7787c29d15b"></script>
+  </div>
+
+  <div id="grid" class="grid grid-cols-2 gap-4 mt-2"></div>
+
+  <div id="pagination" class="flex justify-center gap-2 mt-6"></div>
+
+  <!-- ADSTERRA 4 LAGI BRO! -->
+  <div class="ad-box">
+<script>atOptions={'key':'70863af5fea3675fdd76d7787c29d15b','format':'iframe','height':50,'width':320,'params':{}};</script>
+<script data-cfasync="false" src="https://carwheelcn.com/22/70863af5fea3675fdd76d7787c29d15b"></script>
+  </div>
+
+  <!-- ADSTERRA 3 - BANNER 468x60 BRO! -->
+  <div class="ad-box">
+<script>atOptions={'key':'8db708cfeb21a7ad06b335a3612d1135','format':'iframe','height':60,'width':468,'params':{}};</script>
+<script data-cfasync="false" src="https://carwheelcn.com/22/8db708cfeb21a7ad06b335a3612d1135"></script>
+  </div>
+
+  <!-- ADSTERRA 5 - BANNER 300x250 BRO! -->
+  <div class="ad-box">
+<script>atOptions={'key':'8db708cfeb21a7ad06b335a3612d1135','format':'iframe','height':250,'width':300,'params':{}};</script>
+<script data-cfasync="false" src="https://carwheelcn.com/22/8db708cfeb21a7ad06b335a3612d1135"></script>
   </div>
 </div>
 
-<!-- BANNER ATAS + VIP -->
-<div class="max-w-6xl mx-auto px-4 mt-4">
-  <a href="https://link-banner-atas.com" target="_blank" class="block bg-gradient-to-r from-yellow-500 to-red-600 text-center py-3 rounded-xl font-bold text-sm">👉 BANNER ATAS LU DI SINI BRO 👈</a>
-  <div class="flex gap-2 mt-2">
-    <a href="https://bicolink.com/C8LIjuKW" target="_blank" class="flex-1 bg-yellow-500 text-black text-center py-3 rounded-xl font-black">👑 VIP BOCIL</a>
-    <a href="https://t.me/ucdrive_bot" target="_blank" class="flex-1 bg-sky-500 text-center py-3 rounded-xl font-black">✈️ CH TELEGRAM</a>
+<!-- ADSTERRA 3 - STICKY BRO! -->
+<div id="sticky" class="fixed bottom-0 left-0 right-0 z-40 flex justify-center p-2 pointer-events-none">
+  <div class="bg-black/90 border border-white/20 rounded-xl px-2 py-1 pointer-events-auto flex items-center gap-2 max-w-full">
+    <div class="overflow-x-auto">
+<script>atOptions={'key':'8db708cfeb21a7ad06b335a3612d1135','format':'iframe','height':60,'width':468,'params':{}};</script>
+<script data-cfasync="false" src="https://carwheelcn.com/22/8db708cfeb21a7ad06b335a3612d1135"></script>
+    </div>
+    <button onclick="document.getElementById('sticky').remove()" class="text-white text-lg px-1">✖</button>
   </div>
 </div>
 
-<div class="max-w-6xl mx-auto p-4">
-  <p id="totalViews" class="text-sm opacity-80"></p>
+<!-- TELEGRAM MELAYANG BRO! -->
+<a href="https://t.me/ucdrive_bot" target="_blank" class="fixed bottom-24 right-3 z-40 bg-[#29A9E0] text-white font-black px-4 py-2.5 rounded-full text-sm shadow-lg">✈️ JOIN TELEGRAM</a>
 
-  <h2 class="mt-5 font-black text-lg">🔥 Video Trending</h2>
-  <div id="trending" class="flex gap-3 overflow-x-auto mt-3 pb-2"></div>
-
-  <h2 class="mt-6 font-black text-lg">🎬 Semua Video</h2>
-  <div id="grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-3"></div>
-
-  <div id="pagination" class="flex justify-center gap-2 mt-8 flex-wrap"></div>
-
-  <a href="https://link-banner-bawah.com" target="_blank" class="block mt-8 bg-gradient-to-r from-blue-600 to-purple-600 text-center py-3 rounded-xl font-bold text-sm">👉 BANNER BAWAH LU DI SINI BRO 👈</a>
-</div>
-
-<!-- STICKY -->
-<div id="sticky" class="fixed bottom-0 left-0 right-0 z-40 p-2">
-  <div class="max-w-6xl mx-auto bg-black/90 border border-yellow-500 rounded-xl p-3 flex justify-between items-center">
-    <p class="text-sm font-bold">📌 <a href="https://bicolink.com/C8LIjuKW" target="_blank" class="text-yellow-400 underline">VIP BOCIL</a> • <a href="https://t.me/ucdrive_bot" target="_blank" class="text-sky-400 underline">CH TELEGRAM</a></p>
-    <button onclick="document.getElementById('sticky').remove()" class="text-xl">✖</button>
-  </div>
-</div>
-
-<!-- MODAL + WM -->
+<!-- MODAL + WM + ANTI FULLSCREEN BRO! -->
 <div id="modal" class="fixed inset-0 bg-black/95 hidden items-center justify-center z-50 p-4">
-  <div class="bg-[#141414] w-full max-w-3xl rounded-2xl overflow-hidden border border-[#2a2a2a]">
-    <div class="flex justify-between items-center p-4">
-      <b id="modalTitle" class="truncate"></b>
-      <button onclick="closeModal()" class="bg-red-600 w-8 h-8 rounded-full">✖</button>
+  <div class="bg-[#141414] w-full max-w-3xl rounded-2xl overflow-hidden border border-[#262626]">
+    <div class="flex justify-between items-center p-3">
+      <b id="modalTitle" class="truncate text-sm"></b>
+      <button onclick="closeModal()" class="bg-red-600 w-8 h-8 rounded-full shrink-0 font-black">✖</button>
     </div>
     <div id="playerWrap" class="relative w-full aspect-video bg-black overflow-hidden">
-      <iframe id="player" class="w-full h-full" frameborder="0" allowfullscreen allow="autoplay; encrypted-media; fullscreen"></iframe>
-      <div id="wm" style="position:absolute;top:12px;left:12px;z-index:20;pointer-events:none;background:rgba(0,0,0,.55);color:#fff;font-weight:900;font-size:13px;padding:6px 12px;border-radius:20px;letter-spacing:1px;border:1px solid rgba(255,255,255,.4);text-shadow:0 1px 3px #000;">EXCELLENT AREA ✅</div>
-      <div style="position:absolute;bottom:50px;right:12px;z-index:20;pointer-events:none;color:rgba(255,255,255,.85);font-weight:900;font-size:12px;text-shadow:0 1px 4px #000;letter-spacing:1px;">EXCELLENT AREA</div>
+      <iframe id="player" class="w-full h-full" frameborder="0" allow="autoplay; encrypted-media"></iframe>
+      <div id="wm" style="position:absolute;top:10px;left:10px;z-index:20;pointer-events:none;background:rgba(0,0,0,.55);color:#fff;font-weight:900;font-size:12px;padding:5px 10px;border-radius:20px;border:1px solid rgba(255,255,255,.4);">EXCELLENT AREA ✅</div>
+      <div style="position:absolute;bottom:44px;right:10px;z-index:20;pointer-events:none;color:rgba(255,255,255,.8);font-weight:900;font-size:11px;text-shadow:0 1px 4px #000;">EXCELLENT AREA</div>
     </div>
-    <div class="p-4">
-      <button onclick="closeModal()" class="bg-red-600 w-full py-3 rounded-full font-bold">TUTUP VIDEO</button>
+    <div class="ad-box" style="margin:8px auto">
+<script>atOptions={'key':'70863af5fea3675fdd76d7787c29d15b','format':'iframe','height':50,'width':320,'params':{}};</script>
+<script data-cfasync="false" src="https://carwheelcn.com/22/70863af5fea3675fdd76d7787c29d15b"></script>
     </div>
-    <div class="px-4 pb-4 flex gap-2">
-      <a href="https://bicolink.com/C8LIjuKW" target="_blank" class="flex-1 bg-yellow-500 text-black text-center py-2 rounded-full font-black text-sm">👑 VIP BOCIL</a>
-      <a href="https://t.me/ucdrive_bot" target="_blank" class="flex-1 bg-sky-500 text-center py-2 rounded-full font-black text-sm">✈️ CH TELEGRAM</a>
+    <div class="px-3 pb-2 flex gap-2">
+      <a href="https://bicolink.com/C8LIjuKW" target="_blank" class="flex-1 bg-gradient-to-r from-yellow-400 to-orange-500 text-center py-2 rounded-full font-black text-sm">👑 CH VIP 30K</a>
+      <a href="https://t.me/ucdrive_bot" target="_blank" class="flex-1 bg-[#29A9E0] text-center py-2 rounded-full font-black text-sm">✈️ JOIN TELEGRAM</a>
+      <button onclick="copyLink()" class="flex-1 bg-white text-black text-center py-2 rounded-full font-black text-sm">🔗 SALIN LINK</button>
     </div>
-    <div class="px-4 pb-4">
-      <a href="https://link-banner-modal.com" target="_blank" class="block bg-yellow-500 text-black text-center py-2 rounded-full font-bold text-sm">👉 BANNER MODAL LU 👈</a>
+    <div class="px-3 pb-3 flex justify-center">
+<script data-cfasync="false" src="https://sufae.com/1/153a9ddbd7ec591956e6c3e88db2be12"></script>
+    </div>
+    <div class="px-3 pb-3">
+      <button onclick="closeModal()" class="bg-red-600 w-full py-3 rounded-full font-bold text-sm">TUTUP VIDEO ✖</button>
     </div>
   </div>
 </div>
 
 <script>
+// LINK BLUR BRO!
 const videos=[
-{title:"Video 1",link:"https://slicedrive.com/upload?v=Hf0yppWn1"},
-{title:"Video 2",link:"https://slicedrive.com/upload?v=HbhIPj8T1"},
-{title:"Video 3",link:"https://slicedrive.com/upload?v=iuwE5vy51"},
-{title:"Video 4",link:"https://slicedrive.com/upload?v=6CoMKvAH1"},
-{title:"Video 5",link:"https://slicedrive.com/upload?v=MgYfHc5f1"},
-{title:"Video 6",link:"https://slicedrive.com/upload?v=yOIksd3f1"},
-{title:"Video 7",link:"https://slicedrive.com/upload?v=ySZ0suqs1"},
-{title:"Video 8",link:"https://slicedrive.com/upload?v=spqVql7I1"},
-{title:"Video 9",link:"https://slicedrive.com/upload?v=Ojs6fhPW1"},
-{title:"Video 10",link:"https://slicedrive.com/upload?v=lWoQo8By1"},
-{title:"Video 11",link:"https://slicedrive.com/upload?v=Uu4k8eSf1"},
-{title:"Video 12",link:"https://slicedrive.com/upload?v=Wt5owTuN1"},
-{title:"Video 13",link:"https://slicedrive.com/upload?v=xK5TeY0a1"},
-{title:"Video 14",link:"https://slicedrive.com/upload?v=ta1fJFRr1"},
-{title:"Video 15",link:"https://slicedrive.com/upload?v=gqYxz1la1"},
-{title:"Video 16",link:"https://slicedrive.com/upload?v=ReI9pXMH1"},
-{title:"Video 17",link:"https://slicedrive.com/upload?v=Sqbg8u2b1"},
-{title:"Video 18",link:"https://slicedrive.com/upload?v=Bi4sZDeB1"},
-{title:"Video 19",link:"https://slicedrive.com/upload?v=WEuh5xat1"},
-{title:"Video 20",link:"https://slicedrive.com/upload?v=wilsiLSI1"},
-{title:"Video 21",link:"https://slicedrive.com/upload?v=3Q74n4hE1"},
-{title:"Video 22",link:"https://slicedrive.com/upload?v=NMVc8iMk1"},
-{title:"Video 23",link:"https://slicedrive.com/upload?v=SC6uOI4o1"},
-{title:"Video 24",link:"https://slicedrive.com/upload?v=srZakbKv1"},
-{title:"Video 25",link:"https://slicedrive.com/upload?v=HAtEdQP11"},
-{title:"Video 26",link:"https://slicedrive.com/upload?v=xG3fNNij1"},
-{title:"Video 27",link:"https://slicedrv.com/upload?v=bnPFOEzc1"},
-{title:"Video 28",link:"https://slicedrv.com/upload?v=aASJRc9O1"}
+{title:"Video 1",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj1IZjB5cHBXbjE="},
+{title:"Video 2",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj1IYmhJUGo4VDE="},
+{title:"Video 3",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj1pdXdFNXZ5NTE="},
+{title:"Video 4",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj02Q29NS3ZBSDE="},
+{title:"Video 5",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj1NZ1lmSGM1ZjE="},
+{title:"Video 6",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj15T0lrc2QzZjE="},
+{title:"Video 7",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj15U1owc3VxczE="},
+{title:"Video 8",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj1zcHFWcWw3STE="},
+{title:"Video 9",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj1PanM2ZmhQVzE="},
+{title:"Video 10",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj1sV29RbzhCeTE="},
+{title:"Video 11",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj1VdTRrOGVTZjE="},
+{title:"Video 12",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj1XdDVvd1R1TjE="},
+{title:"Video 13",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj14SzVUZVkwYTE="},
+{title:"Video 14",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj10YTFmSkZScjE="},
+{title:"Video 15",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj1ncVl4ejFsYTE="},
+{title:"Video 16",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj1SZUk5cFhNSDE="},
+{title:"Video 17",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj1TcWJnOHUyYjE="},
+{title:"Video 18",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj1CaTRzWkRlQjE="},
+{title:"Video 19",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj1XRXVoNXhhdDE="},
+{title:"Video 20",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj13aWxzaUxTSTE="},
+{title:"Video 21",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj0zUTc0bjRoRTE="},
+{title:"Video 22",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj1OTVZjOGlNazE="},
+{title:"Video 23",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj1TQzZ1T0k0bzE="},
+{title:"Video 24",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj1zclpha2JLdjE="},
+{title:"Video 25",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj1IQXRFZFFQMTE="},
+{title:"Video 26",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj14RzNmTk5pajE="},
+{title:"Video 27",link:"aHR0cHM6Ly9zbGljZWRydi5jb20vdXBsb2FkP3Y9Ym5QRk9FemMx"},
+{title:"Video 28",link:"aHR0cHM6Ly9zbGljZWRydi5jb20vdXBsb2FkP3Y9YUFTSlJjOU8x"}
 ];
-videos.forEach((v,i)=>{v.id=i+1;v.thumb="excellent-area.jpg";v.views=1000+Math.floor(Math.random()*9000);v.likes=JSON.parse(localStorage.getItem('likes')||'{}')[v.id]||0;});
+
+// ===== GLOBAL VIEWS BRO! =====
+const NS="excellentarea2026";
+const API="https://countapi.mileshilliard.com/api/v1";
+let savedLikes=JSON.parse(localStorage.getItem('likes')||'{}');
+videos.forEach((v,i)=>{v.id=i+1;v.thumb="excellent-area.jpg";v.views=0;v.likes=savedLikes[v.id]||0;});
 let currentPage=1;const perPage=12;
 let historyArr=JSON.parse(localStorage.getItem('history')||'[]');
-function format(n){return n>=1000?(n/1000).toFixed(1).replace('.0','')+'K':n}
-function getFiltered(){let q=document.getElementById('search').value.toLowerCase();return videos.filter(v=>v.title.toLowerCase().includes(q));}
+let currentId=null;
+let totalAll=0;
+
+async function loadGlobalViews(){
+  document.getElementById('totalViews').innerText='👁️ Total Views: Loading...';
+  // Ambil total-all bro!
+  try{ let r=await fetch(`${API}/get/${NS}_totalall`); let d=await r.json(); totalAll=d.value||d.count||0; }catch(e){}
+  await Promise.all(videos.map(async(v)=>{
+    try{ let r=await fetch(`${API}/get/${NS}_video${v.id}`); let d=await r.json(); v.views=d.value||d.count||0; }catch(e){ v.views=0; }
+  }));
+  renderVideos();
+}
+async function hitGlobal(id){
+  let v=videos.find(x=>x.id==id);
+  try{ let r=await fetch(`${API}/hit/${NS}_video${id}`); let d=await r.json(); v.views=d.value||d.count||(v.views+1); }catch(e){ v.views++; }
+  try{ let r=await fetch(`${API}/hit/${NS}_totalall`); let d=await r.json(); totalAll=d.value||d.count||(totalAll+1); }catch(e){ totalAll++; }
+  renderVideos();
+}
+
+function getFiltered(){
+  let q=document.getElementById('search').value.toLowerCase();
+  let sort=document.getElementById('sort').value;
+  let list=videos.filter(v=>v.title.toLowerCase().includes(q));
+  if(sort==='views') list.sort((a,b)=>b.views-a.views);
+  if(sort==='likes') list.sort((a,b)=>b.likes-a.likes);
+  if(sort==='az') list.sort((a,b)=>a.title.localeCompare(b.title,undefined,{numeric:true}));
+  return list;
+}
+function adHTML(){return `<div class="ad-box" style="grid-column:1/-1"><script>atOptions={'key':'70863af5fea3675fdd76d7787c29d15b','format':'iframe','height':50,'width':320,'params':{}};<\/script><script data-cfasync="false" src="https:\/\/carwheelcn.com\/22\/70863af5fea3675fdd76d7787c29d15b"><\/script></div>`;}
+
 function renderVideos(){
   let filtered=getFiltered();
-  document.getElementById('totalViews').innerText=`👁️ Total Views: ${format(filtered.reduce((a,v)=>a+v.views,0))} • ${filtered.length} Video`;
+  document.getElementById('totalViews').innerText=`👁️ Total Views: ${totalAll}`;
   let start=(currentPage-1)*perPage;
-  document.getElementById('grid').innerHTML=filtered.slice(start,start+perPage).map(v=>`
-    <div class="card" onclick="playVideo(${v.id})">
-      <div class="relative"><img src="${v.thumb}" class="thumb"><span class="absolute top-2 left-2 trend-badge">▶ PLAY</span></div>
+  let page=filtered.slice(start,start+perPage);
+  let maxViews=Math.max(...videos.map(v=>v.views),0);
+  let html='';
+  page.forEach((v,idx)=>{
+    let badge=(v.views>0 && v.views===maxViews)?`<span class="badge-trend">🔥 TRENDING</span>`:'';
+    html+=`<div class="card" onclick="playVideo(${v.id})">
+      ${badge}
+      <img src="${v.thumb}" class="thumb" onerror="this.src='https://via.placeholder.com/400x400/111/FFD400?text=EXCELLENT+AREA'">
       <div class="p-3">
-        <p class="font-bold text-sm truncate">${v.title}</p>
-        <p class="text-xs opacity-70 mt-1">👁️ ${format(v.views)} views</p>
-        <button onclick="event.stopPropagation();likeVideo(${v.id})" class="mt-2 bg-red-600 px-3 py-1 rounded-full text-xs font-bold">❤️ ${v.likes}</button>
+        <p class="font-bold text-[15px]">${v.title}</p>
+        <p class="text-xs opacity-70 mt-1">👁️ ${v.views} views</p>
+        <div class="flex gap-2 mt-2">
+          <button onclick="event.stopPropagation();likeVideo(${v.id})" class="bg-[#2b2b2b] px-3 py-1 rounded-full text-xs font-bold">❤️ ${v.likes}</button>
+          <button onclick="event.stopPropagation();copyLinkDirect(${v.id})" class="bg-white text-black px-3 py-1 rounded-full text-xs font-bold">🔗 Salin Link</button>
+        </div>
       </div>
-    </div>`).join('');
+    </div>`;
+    if((idx+1)%4===0 && idx!==page.length-1) html+=adHTML();
+  });
+  document.getElementById('grid').innerHTML=html||'<p class="col-span-2 text-center opacity-60 py-10">Video gak ketemu bro!</p>';
   renderPagination(filtered.length);renderTrending();
 }
-function renderPagination(total){let p=Math.ceil(total/perPage);let h='';for(let i=1;i<=p;i++)h+=`<button onclick="goPage(${i})" class="px-4 py-2 rounded-full font-bold ${i==currentPage?'bg-red-600':'bg-[#2a2a2a]'}">${i}</button>`;document.getElementById('pagination').innerHTML=h;}
-function renderTrending(){let t=[...videos].sort((a,b)=>b.views-a.views).slice(0,5);document.getElementById('trending').innerHTML=t.map(v=>`<div onclick="playVideo(${v.id})" class="min-w-[170px] cursor-pointer card"><img src="${v.thumb}" class="thumb"><p class="p-2 text-xs font-bold">${v.title} 🔥 ${format(v.views)}</p></div>`).join('');}
+function renderPagination(total){
+  let p=Math.ceil(total/perPage);let h='';
+  for(let i=1;i<=p;i++)h+=`<button onclick="goPage(${i})" class="w-10 h-10 rounded-lg font-black text-sm ${i==currentPage?'bg-[#FFD400] text-black':'bg-white text-black'}">${i}</button>`;
+  document.getElementById('pagination').innerHTML=h;
+}
+function renderTrending(){
+  let t=[...videos].sort((a,b)=>b.views-a.views).slice(0,6);
+  if(t.every(v=>v.views===0)) t=[videos[0],videos[3],videos[1],videos[2],videos[4],videos[5]];
+  document.getElementById('trending').innerHTML=t.map(v=>`
+    <div onclick="playVideo(${v.id})" class="min-w-[140px] shrink-0 cursor-pointer bg-[#222] rounded-xl overflow-hidden relative">
+      <img src="${v.thumb}" class="thumb-trend" onerror="this.style.display='none'">
+      <p class="px-3 py-2 text-sm font-bold truncate">${v.title} ${v.views>0?'🔥':''}</p>
+    </div>`).join('');
+}
 function goPage(p){currentPage=p;renderVideos();window.scrollTo({top:0,behavior:'smooth'});}
 function likeVideo(id){let v=videos.find(x=>x.id==id);v.likes++;let l=JSON.parse(localStorage.getItem('likes')||'{}');l[id]=v.likes;localStorage.setItem('likes',JSON.stringify(l));renderVideos();}
-function playVideo(id){let v=videos.find(x=>x.id==id);v.views++;historyArr.unshift(v.title);historyArr=[...new Set(historyArr)].slice(0,20);localStorage.setItem('history',JSON.stringify(historyArr));document.getElementById('modalTitle').innerText=v.title;document.getElementById('player').src=v.link;let m=document.getElementById('modal');m.classList.remove('hidden');m.classList.add('flex');renderVideos();}
+function playVideo(id){
+  currentId=id;
+  let v=videos.find(x=>x.id==id);
+  historyArr.unshift(v.title); historyArr=[...new Set(historyArr)].slice(0,20);
+  localStorage.setItem('history',JSON.stringify(historyArr));
+  document.getElementById('modalTitle').innerText=v.title;
+  document.getElementById('player').src=atob(v.link);
+  let m=document.getElementById('modal'); m.classList.remove('hidden'); m.classList.add('flex');
+  hitGlobal(id);
+}
 function closeModal(){document.getElementById('player').src='';let m=document.getElementById('modal');m.classList.add('hidden');m.classList.remove('flex');}
 function toggleTheme(){document.body.classList.toggle('light');}
 function refreshPage(){location.reload();}
-function showHistory(){alert('📜 Riwayat Tontonan:\n\n'+(historyArr.join('\n')||'Belum ada bro!'));}
-setTimeout(()=>{let s=document.getElementById('sticky');if(s)s.remove();},30000);
-renderVideos();
+function showHistory(){alert('📜 Riwayat:\n\n'+(historyArr.join('\n')||'Belum ada bro!'));}
+function copyLinkDirect(id){
+  let url=location.origin+location.pathname+'?v='+id;
+  navigator.clipboard.writeText(url).then(()=>alert('🔗 Link disalin bro!\n'+url));
+}
+function copyLink(){ if(currentId) copyLinkDirect(currentId); }
 
-// ANTI DOWNLOAD + WM JALAN
+renderVideos();
+loadGlobalViews();
+// Buka video dari ?v= bro!
+let param=new URLSearchParams(location.search).get('v');
+if(param){ setTimeout(()=>playVideo(parseInt(param)),800); }
+
 document.addEventListener('contextmenu',e=>e.preventDefault());
-document.addEventListener('keydown',e=>{if(e.ctrlKey&&(e.key=='s'||e.key=='u'))e.preventDefault();if(e.key=='F12')e.preventDefault();});
-setInterval(()=>{let wm=document.getElementById('wm');if(!wm)return;let wrap=document.getElementById('playerWrap');let maxX=wrap.clientWidth-170;let maxY=wrap.clientHeight-50;wm.style.left=Math.random()*maxX+'px';wm.style.top=Math.random()*maxY+'px';},4000);
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey&&(e.key=='s'||e.key=='u'))e.preventDefault();
+  if(e.key=='F12')e.preventDefault();
+  if(e.key=='Escape')closeModal();
+});
+// ANTI FULLSCREEN BRO!
+document.addEventListener('fullscreenchange',()=>{ if(document.fullscreenElement) document.exitFullscreen(); });
+setInterval(()=>{let wm=document.getElementById('wm');if(!wm)return;let w=document.getElementById('playerWrap');wm.style.left=Math.random()*(w.clientWidth-170)+'px';wm.style.top=Math.random()*(w.clientHeight-40)+'px';},4000);
 </script>
 </body>
 </html>
