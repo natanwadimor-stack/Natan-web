@@ -31,7 +31,7 @@ header h1{color:#ffcc00}
 .modal-btn{display:flex;gap:10px;justify-content:center;margin-top:10px;flex-wrap:wrap}
 .modal-btn a{text-decoration:none;padding:10px 16px;border-radius:20px;font-weight:bold;font-size:13px;color:#fff}
 .ad-box{text-align:center;padding:10px 0;overflow:hidden}
-.float-tele{position:fixed;bottom:15px;right:15px;background:#229ED9;color:#fff;padding:12px 16px;border-radius:30px;font-weight:bold;text-decoration:none;z-index:99;font-size:13px;box-shadow:0 4px 15px rgba(0,0,0,.5)}
+.float-tele{position:fixed;bottom:70px;right:15px;background:#229ED9;color:#fff;padding:12px 16px;border-radius:30px;font-weight:bold;text-decoration:none;z-index:99;font-size:13px;box-shadow:0 4px 15px rgba(0,0,0,.5)}
 </style>
 
 <!-- IKLAN 1 BRO -->
@@ -98,6 +98,7 @@ header h1{color:#ffcc00}
 </div>
 
 <script>
+const NAMESPACE = "natan-wadimors-team-6617";
 const videos = [
   {id:"Hf0yppWn1", title:"Video 1", views:1250},
   {id:"HbhIPj8T1", title:"Video 2", views:1100},
@@ -130,6 +131,19 @@ let currentPage = 1;
 const perPage = 12;
 let currentVideo = null;
 function getMp4(id){ return `https://cdn.slicedrive.com/${id}.mp4`; }
+async function loadRealViews(){
+  for(let v of videos){
+    try{
+      const r = await fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/video-${v.id}/`);
+      const d = await r.json();
+      if(d && d.count !== undefined) v.views = v.views + d.count;
+    }catch(e){}
+  }
+  render();
+}
+async function addView(id){
+  try{ await fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/video-${id}/up`); }catch(e){}
+}
 function render(){
   const q = document.getElementById('search').value.toLowerCase();
   const filtered = videos.filter(v => v.title.toLowerCase().includes(q));
@@ -153,6 +167,7 @@ function openVideo(id){
   if(!v) return;
   currentVideo = v;
   v.views++;
+  addView(id);
   document.getElementById('modalTitle').innerText = v.title;
   const player = document.getElementById('player');
   player.src = getMp4(id);
@@ -176,6 +191,7 @@ function shareVideo(){
 const params = new URLSearchParams(window.location.search);
 const videoId = params.get('v');
 render();
+loadRealViews();
 if(videoId){ openVideo(videoId); }
 
 // SECURITY BRO - JANGAN DI HAPUS
