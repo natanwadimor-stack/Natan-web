@@ -9,10 +9,11 @@ h1 { color:#00ffcc; }
 a { background:#229ED9; color:white; padding:15px 25px; border-radius:30px; text-decoration:none; display:inline-block; margin-top:10px; font-weight:bold; font-size:18px; }
 .vip { background:#FFD700; color:black; }
 .view { color:#00ffcc; font-weight:bold; margin-top:10px; }
-iframe { width:100%; height:450px; border:none; border-radius:15px; }
 .btn-nonton { background:#00ffcc; color:black; padding:12px 25px; border:none; border-radius:30px; font-weight:bold; font-size:16px; cursor:pointer; margin-top:10px; }
 .page-btn { background:#333; color:white; border:none; padding:12px 18px; border-radius:10px; font-weight:bold; font-size:18px; cursor:pointer; margin:3px; }
 .page-btn.active { background:#00ffcc; color:black; }
+.thumb { background:#000; height:250px; border-radius:15px; display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; border:2px solid #333; position:relative; overflow:hidden; }
+.thumb:hover { border-color:#00ffcc; }
 </style>
 </head>
 <body>
@@ -25,6 +26,13 @@ iframe { width:100%; height:450px; border:none; border-radius:15px; }
     <button onclick="verifyAge(false)" style="background:#ff0000; color:white; padding:15px 30px; border:none; border-radius:30px; font-weight:bold; font-size:18px; cursor:pointer;">BELUM</button>
   </div>
   <p style="color:#888; font-size:12px; margin-top:20px;">Dengan klik IYA, lu menyatakan lu udah 18+ bro</p>
+</div>
+
+<div id="playerFull" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:black; z-index:9998;">
+  <button onclick="tutupPlayer()" style="position:absolute; top:10px; right:10px; background:#ff0000; color:white; border:none; padding:10px 18px; border-radius:30px; font-weight:bold; font-size:16px; cursor:pointer; z-index:9999;">✖ TUTUP</button>
+  <div style="width:100%; height:100%; overflow:hidden; position:relative;">
+    <iframe id="iframePlayer" src="" allowfullscreen style="width:100%; height:108%; border:none; margin-top:-35px;"></iframe>
+  </div>
 </div>
 
 <h1>UC DRIVE 🔥</h1>
@@ -127,7 +135,11 @@ function tampilkanVideo() {
   videoHalamanIni.forEach(function(id) {
     container.innerHTML += `
       <div class="box">
-        <iframe src="https://slicedrive.com/upload?v=${id}" allowfullscreen></iframe>
+        <div class="thumb" onclick="bukaPlayer('${id}')">
+          <span style="font-size:60px;">▶️</span>
+          <p style="color:#00ffcc; font-weight:bold; margin-top:10px;">KLIK BUAT NONTON</p>
+          <p style="color:#888; font-size:12px;">UC DRIVE</p>
+        </div>
         <button class="btn-nonton" onclick="tambahViewGlobal('${id}')">👁️ UDAH NONTON? KLIK DISINI</button>
         <p class="view">👁️ Total Ditonton: <span id="count-${id}">0</span>x</p>
       </div>
@@ -142,6 +154,20 @@ function tampilkanVideo() {
   }
 
   videoHalamanIni.forEach(function(id) { ambilViewGlobal(id); });
+}
+
+function bukaPlayer(id) {
+  document.getElementById('iframePlayer').src = `https://slicedrive.com/upload?v=${id}`;
+  document.getElementById('playerFull').style.display = 'block';
+  document.body.style.overflow = 'hidden';
+  tambahViewGlobal(id);
+}
+
+function tutupPlayer() {
+  document.getElementById('iframePlayer').src = '';
+  document.getElementById('playerFull').style.display = 'none';
+  document.body.style.overflow = 'auto';
+  tampilkanVideo();
 }
 
 function pindahHalaman(n) {
