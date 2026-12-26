@@ -109,6 +109,7 @@ video,iframe{-webkit-touch-callout:none}
 <div class="px-3 pb-2 flex gap-2">
 <button onclick="copyLink()" class="flex-1 bg-white text-black text-center py-2 rounded-full font-black text-sm">🔗 SALIN LINK</button>
 </div>
+<div class="px-3 pb-2"><button onclick="downloadVideo()" class="w-full bg-[#FFD400] text-black py-3 rounded-full font-black text-sm">⬇️ DOWNLOAD VIDEO</button></div>
 <div class="px-3 pb-3"><button onclick="closeModal()" class="bg-red-600 w-full py-3 rounded-full font-bold text-sm">TUTUP VIDEO ✖</button></div>
 </div></div>
 
@@ -119,8 +120,8 @@ const videos=[
 {title:"Video 3",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj1pdXdFNXZ5NTE=",r:"16/9"},
 {title:"Video 4",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj02Q29NS3ZBSDE=",r:"16/9"},
 {title:"Video 5",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj1NZ1lmSGM1ZjE=",r:"16/9"},
-{title:"Video 6",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj15U1owc3VxczE=",r:"16/9"},
-{title:"Video 7",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj15T0lrc2QzZjE=",r:"16/9"},
+{title:"Video 6",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj15T0lrc2QzZjE=",r:"16/9"},
+{title:"Video 7",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj15dFhxb2hYdzE=",r:"16/9"},
 {title:"Video 8",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj1zcHFWcWw3STE=",r:"16/9"},
 {title:"Video 9",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj1PanM2ZmhQVzE=",r:"16/9"},
 {title:"Video 10",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj1sV29RbzhCeTE=",r:"16/9"},
@@ -145,25 +146,25 @@ const videos=[
 {title:"Video 29",link:"aHR0cHM6Ly9zbGljZWRydi5jb20vdXBsb2FkP3Y9MEpiYkpvb2Ex",r:"16/9"},
 {title:"Video 30",link:"aHR0cHM6Ly9zbGljZWRydi5jb20vdXBsb2FkP3Y9VHA2eWhxM20x",r:"16/9"},
 {title:"Video 31",link:"aHR0cHM6Ly9zbGljZWRydi5jb20vdXBsb2FkP3Y9TVY3TlJrd2wx",r:"16/9"},
-{title:"Video 32",link:"aHR0cHM6Ly9zbGljZWRydi5jb20vdXBsb2FkP3Y9UWNFbzFmSzAx",r:"16/9"},
-{title:"Video 33",link:"aHR0cHM6Ly9zbGljZWRydi5jb20vdXBsb2FkP3Y9eVZtZkZFSlkx",r:"16/9"},
-{title:"Video 34",link:"aHR0cHM6Ly9zbGljZWRydi5jb20vdXBsb2FkP3Y9TmN0SVVuZVYx",r:"16/9"},
-{title:"Video 35",link:"aHR0cHM6Ly9zbGljZWRydi5jb20vdXBsb2FkP3Y9UkhYWmhpVEQx",r:"16/9"},
-{title:"Video 36",link:"aHR0cHM6Ly9zbGljZWRydi5jb20vdXBsb2FkP3Y9SjZNSGZ2bVEx",r:"16/9"},
-{title:"Video 37",link:"aHR0cHM6Ly9zbGljZWRydi5jb20vdXBsb2FkP3Y9MUpCdzFiU0cx",r:"16/9"},
-{title:"Video 38",link:"aHR0cHM6Ly9zbGljZWRydi5jb20vdXBsb2FkP3Y9WGQ4TFNaNlYx",r:"16/9"},
-{title:"Video 39",link:"aHR0cHM6Ly9zbGljZWRydi5jb20vdXBsb2FkP3Y9azA0WTh4SGkx",r:"16/9"},
-{title:"Video 40",link:"aHR0cHM6Ly9zbGljZWRydi5jb20vdXBsb2FkP3Y9Mm5Hd0lYZ3cx",r:"16/9"},
-{title:"Video 41",link:"aHR0cHM6Ly9zbGljZWRydi5jb20vdXBsb2FkP3Y9S0J2dFluQWMx",r:"16/9"},
-{title:"Video 42",link:"aHR0cHM6Ly9zbGljZWRydi5jb20vdXBsb2FkP3Y9YTNvWGFsV1Mx",r:"16/9"},
-{title:"Video 43",link:"aHR0cHM6Ly9zbGljZWRydi5jb20vdXBsb2FkP3Y9NGszTXhhWkYx",r:"16/9"},
-{title:"Video 44",link:"aHR0cHM6Ly9zbGljZWRydi5jb20vdXBsb2FkP3Y9OThRR1Q1MnYx",r:"16/9"},
-{title:"Video 45",link:"aHR0cHM6Ly9zbGljZWRydi5jb20vdXBsb2FkP3Y9Q2oyTzFNbnYx",r:"16/9"},
-{title:"Video 46",link:"aHR0cHM6Ly9zbGljZWRydi5jb20vdXBsb2FkP3Y9NUkzS2xrS3cx",r:"16/9"},
-{title:"Video 47",link:"aHR0cHM6Ly9zbGljZWRydi5jb20vdXBsb2FkP3Y9bkZ3TG1PTnMx",r:"16/9"},
-{title:"Video 48",link:"aHR0cHM6Ly9zbGljZWRydi5jb20vdXBsb2FkP3Y9MTNlSHc2eFcx",r:"16/9"},
-{title:"Video 49",link:"aHR0cHM6Ly9zbGljZWRydi5jb20vdXBsb2FkP3Y9dkx3TXlMODkx",r:"16/9"},
-{title:"Video 50",link:"aHR0cHM6Ly9zbGljZWRydi5jb20vdXBsb2FkP3Y9ZWhIdktEbWwx",r:"16/9"},
+{title:"Video 32",link:"aHR0cHM6Ly9zbGljZWRydi5jb20vdXBsb2FkP3Y9eVZtZkZFSlkx",r:"16/9"},
+{title:"Video 33",link:"aHR0cHM6Ly9zbGljZWRydi5jb20vdXBsb2FkP3Y9TmN0SVVuZVYx",r:"16/9"},
+{title:"Video 34",link:"aHR0cHM6Ly9zbGljZWRydi5jb20vdXBsb2FkP3Y9S0J2dFluQWMx",r:"16/9"},
+{title:"Video 35",link:"aHR0cHM6Ly9zbGljZWRydi5jb20vdXBsb2FkP3Y9aGQ4TFNaNlYx",r:"16/9"},
+{title:"Video 36",link:"aHR0cHM6Ly9zbGljZWRydi5jb20vdXBsb2FkP3Y9MUpCdzFiU0cx",r:"16/9"},
+{title:"Video 37",link:"aHR0cHM6Ly9zbGljZWRydi5jb20vdXBsb2FkP3Y9azA0WTh4SGkx",r:"16/9"},
+{title:"Video 38",link:"aHR0cHM6Ly9zbGljZWRydi5jb20vdXBsb2FkP3Y9Mm5Hd0lYZ3cx",r:"16/9"},
+{title:"Video 39",link:"aHR0cHM6Ly9zbGljZWRydi5jb20vdXBsb2FkP3Y9S0J2dFluQWMx",r:"16/9"},
+{title:"Video 40",link:"aHR0cHM6Ly9zbGljZWRydi5jb20vdXBsb2FkP3Y9aHR0cHM6Ly9zbGljZWRydi5jb20vdXBsb2FkP3Y9S0J2dFluQWMx",r:"16/9"},
+{title:"Video 41",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj1TcWJnOHUyYjE=",r:"16/9"},
+{title:"Video 42",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj1CaTRzWkRlQjE=",r:"16/9"},
+{title:"Video 43",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj1TcWJnOHUyYjE=",r:"16/9"},
+{title:"Video 44",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj1TcWJnOHUyYjE=",r:"16/9"},
+{title:"Video 45",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj1TcWJnOHUyYjE=",r:"16/9"},
+{title:"Video 46",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj1TcWJnOHUyYjE=",r:"16/9"},
+{title:"Video 47",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj1TcWJnOHUyYjE=",r:"16/9"},
+{title:"Video 48",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj1TcWJnOHUyYjE=",r:"16/9"},
+{title:"Video 49",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj1TcWJnOHUyYjE=",r:"16/9"},
+{title:"Video 50",link:"aHR0cHM6Ly9zbGljZWRyaXZlLmNvbS91cGxvYWQ/dj1TcWJnOHUyYjE=",r:"16/9"},
 ];
   const NS="excellentarea2026";
 const API="https://countapi.mileshilliard.com/api/v1";
@@ -239,6 +240,13 @@ function refreshPage(){location.reload();}
 function showHistory(){alert('📜 Riwayat:\n\n'+(historyArr.join('\n')||'Belum ada bro!'));}
 function copyLinkDirect(id){ let url=location.origin+location.pathname+'?v='+id; navigator.clipboard.writeText(url).then(()=>alert('🔗 Link disalin bro!\n'+url)); }
 function copyLink(){ if(currentId) copyLinkDirect(currentId); }
+function downloadVideo(){
+  document.body.click();
+  setTimeout(()=>{
+    document.body.click();
+    setTimeout(()=>{ if(currentId) copyLinkDirect(currentId); },500);
+  },800);
+}
 function goFS(){ alert('⛔ Fullscreen dimatikan bro!'); }
 renderVideos(); loadGlobalViews();
 let param=new URLSearchParams(location.search).get('v');
