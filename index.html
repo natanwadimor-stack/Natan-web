@@ -24,10 +24,6 @@ body{background:#111;color:#fff;font-family:Arial,sans-serif;-webkit-touch-callo
 select{appearance:none;-webkit-appearance:none}
 .badge-trend{position:absolute;top:8px;left:8px;background:#e50914;color:#fff;font-size:10px;font-weight:900;padding:3px 8px;border-radius:20px;z-index:10}
 video,iframe{-webkit-touch-callout:none}
-#playerWrap:fullscreen{width:100%;height:100%;max-height:none;aspect-ratio:auto;background:#000}
-#playerWrap:fullscreen #player{height:100%;margin-top:0}
-#playerWrap:-webkit-full-screen{width:100%;height:100%;max-height:none;aspect-ratio:auto;background:#000}
-#playerWrap:-webkit-full-screen #player{height:100%;margin-top:0}
 </style>
 </head>
 <body oncontextmenu="return false">
@@ -98,7 +94,7 @@ video,iframe{-webkit-touch-callout:none}
 <div class="bg-[#141414] w-full max-w-3xl rounded-2xl overflow-hidden border border-[#262626]">
 <div class="flex justify-between items-center p-3"><b id="modalTitle" class="truncate text-sm"></b><button onclick="closeModal()" class="bg-red-600 w-8 h-8 rounded-full shrink-0 font-black">✖</button></div>
 <div id="playerWrap" class="relative w-full bg-black overflow-hidden" style="aspect-ratio:16/9;max-height:420px;-webkit-touch-callout:none;user-select:none;">
-<iframe id="player" style="width:100%;height:calc(100% + 125px);margin-top:-52px;border:0;display:block;position:absolute;top:0;left:0;" allow="autoplay; encrypted-media; picture-in-picture"></iframe>
+<iframe id="player" style="width:100%;height:calc(100% + 125px);margin-top:-52px;border:0;display:block;position:absolute;top:0;left:0;" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen webkitallowfullscreen mozallowfullscreen></iframe>
 <div id="shield" style="position:absolute;top:0;left:0;right:0;height:35%;z-index:30;background:transparent;-webkit-touch-callout:none;"></div>
 <div id="wm" style="position:absolute;top:10px;left:10px;z-index:40;pointer-events:none;background:rgba(0,0,0,.55);color:#fff;font-weight:900;font-size:12px;padding:5px 10px;border-radius:20px;border:1px solid rgba(255,255,255,.4);">EXCELLENT AREA ✅</div>
 <div id="inVideoAd" style="position:absolute;bottom:48px;left:50%;transform:translateX(-50%);z-index:45;background:rgba(0,0,0,.92);border:2px solid #FFD400;border-radius:12px;padding:6px 4px;width:94%;max-width:340px;overflow:hidden;">
@@ -108,9 +104,8 @@ video,iframe{-webkit-touch-callout:none}
 <script>atOptions={'key':'70863af5fea3675fdd76d7787c29d15b','format':'iframe','height':50,'width':320,'params':{}};</script>
 <script data-cfasync="false" src="https://carwheelcn.com/22/70863af5fea3675fdd76d7787c29d15b"></script>
 </div></div>
-<div style="position:absolute;bottom:10px;right:70px;z-index:40;pointer-events:none;color:rgba(255,255,255,.8);font-weight:900;font-size:11px;text-shadow:0 1px 4px #000;">EXCELLENT AREA</div>
+<div style="position:absolute;bottom:10px;right:10px;z-index:40;pointer-events:none;color:rgba(255,255,255,.8);font-weight:900;font-size:11px;text-shadow:0 1px 4px #000;">EXCELLENT AREA</div>
 <div style="position:absolute;top:0;left:0;right:0;height:6px;background:#000;z-index:15;pointer-events:none;"></div>
-<button onclick="goFS()" style="position:absolute;bottom:10px;right:10px;z-index:60;background:#FFD400;color:#000;font-weight:900;font-size:16px;width:44px;height:44px;border-radius:50%;border:2px solid #000;box-shadow:0 2px 10px rgba(0,0,0,.6);cursor:pointer;">⛶</button>
 </div>
 
 <div class="ad-box" style="margin:10px"><div><div class="ad-label">IKLAN - KLIK DISINI BRO</div>
@@ -242,12 +237,7 @@ function refreshPage(){location.reload();}
 function showHistory(){alert('📜 Riwayat:\n\n'+(historyArr.join('\n')||'Belum ada bro!'));}
 function copyLinkDirect(id){ let url=location.origin+location.pathname+'?v='+id; navigator.clipboard.writeText(url).then(()=>alert('🔗 Link disalin bro!\n'+url)); }
 function copyLink(){ if(currentId) copyLinkDirect(currentId); }
-function goFS(){
-  var w=document.getElementById('playerWrap');
-  if(document.fullscreenElement || document.webkitFullscreenElement){ document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen(); }
-  else if(w.requestFullscreen){ w.requestFullscreen(); }
-  else if(w.webkitRequestFullscreen){ w.webkitRequestFullscreen(); }
-}
+function goFS(){ alert('⛔ Fullscreen dimatikan bro!'); }
 renderVideos(); loadGlobalViews();
 let param=new URLSearchParams(location.search).get('v');
 if(param){ setTimeout(()=>playVideo(parseInt(param)),800); }
